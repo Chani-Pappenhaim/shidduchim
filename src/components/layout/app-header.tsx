@@ -17,7 +17,8 @@ const NAV = [
 ];
 
 // Top bar that condenses into a floating pill once the page scrolls
-export function AppHeader({ name }: { name: string }) {
+// Admins also get a link to the feedback that matchmakers sent
+export function AppHeader({ name, isAdmin = false }: { name: string; isAdmin?: boolean }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   // The page the mobile menu was opened on; moving to another page closes it
@@ -57,6 +58,11 @@ export function AppHeader({ name }: { name: string }) {
           })}
         </nav>
         <div className="flex items-center gap-1">
+          {isAdmin && (
+            <Link href="/admin/feedback" className={cn("hidden px-3 py-2 text-sm hover:bg-mist sm:block", pathname.startsWith("/admin") && "bg-lime")}>
+              משובים
+            </Link>
+          )}
           <Link href="/profile" className={cn("hidden px-3 py-2 text-sm hover:bg-mist sm:block", pathname === "/profile" && "bg-lime")}>
             {name}
           </Link>

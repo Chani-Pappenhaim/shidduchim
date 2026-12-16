@@ -8,6 +8,12 @@ export const FEEDBACK_KINDS = [
   { value: "OTHER", label: "אחר" },
 ] as const;
 
+export type FeedbackKindValue = (typeof FEEDBACK_KINDS)[number]["value"];
+
+export function feedbackKindLabel(kind: FeedbackKindValue): string {
+  return FEEDBACK_KINDS.find((item) => item.value === kind)?.label ?? kind;
+}
+
 export const feedbackSchema = z.object({
   kind: z.enum(["IDEA", "BUG", "PRAISE", "OTHER"], "נא לבחור סוג"),
   message: requiredText("את ההודעה", 2000),

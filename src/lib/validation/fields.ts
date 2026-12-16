@@ -52,3 +52,6 @@ type BlanksAsNull<T> = { [K in keyof T]: undefined extends T[K] ? Exclude<T[K], 
 export function blanksToNull<T extends Record<string, unknown>>(input: T): BlanksAsNull<T> {
   return Object.fromEntries(Object.entries(input).map(([key, value]) => [key, value === undefined ? null : value])) as BlanksAsNull<T>;
 }
+
+// Page number from the query string; anything malformed means the first page
+export const pageNumberSchema = z.coerce.number().int().min(1).catch(1).default(1);
