@@ -12,5 +12,5 @@ export async function sendFeedbackAction(_: FormState, formData: FormData): Prom
   if (!parsed.ok) return parsed.state;
   if (!(await consumeAll([[`feedback:${matchmakerId}`, RATE_RULES.feedbackPerMatchmaker]]))) return { error: RATE_LIMITED_MESSAGE };
   await createFeedback(matchmakerId, parsed.data);
-  return { success: "תודה! ההודעה התקבלה" };
+  return { success: "תודה ששידכת לנו רעיון! ההודעה הגיעה אלינו, ונטפל בה כמו בשידוך טוב - בתשומת לב ובסבלנות." };
 }
