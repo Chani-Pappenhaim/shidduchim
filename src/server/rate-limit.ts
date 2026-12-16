@@ -11,6 +11,7 @@ export const RATE_RULES = {
   invitePerMatchmaker: { limit: 30, windowSeconds: 24 * 60 * 60 },
   portalCodePerIp: { limit: 20, windowSeconds: 60 * 60 },
   passwordChangePerMatchmaker: { limit: 10, windowSeconds: 15 * 60 },
+  accountDeletePerMatchmaker: { limit: 5, windowSeconds: 15 * 60 },
   feedbackPerMatchmaker: { limit: 20, windowSeconds: 24 * 60 * 60 },
 } satisfies Record<string, RateRule>;
 

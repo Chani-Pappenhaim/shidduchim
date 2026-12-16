@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ChangePasswordForm } from "@/components/profile/change-password-form";
+import { DeleteAccountForm } from "@/components/profile/delete-account-form";
 import { MailConnectionPanel } from "@/components/profile/mail-connection-panel";
 import { ProfileForm } from "@/components/profile/profile-form";
 import { PageHeader } from "@/components/ui/page-header";
@@ -25,6 +26,9 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
         </Section>
         <Section title="שליחת מיילים">
           <MailConnectionPanel connectedEmail={profile.mailConnection?.email ?? null} available={isGoogleConfigured()} result={mail} />
+        </Section>
+        <Section title="מחיקת החשבון">
+          <DeleteAccountForm />
         </Section>
       </div>
     </>
