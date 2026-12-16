@@ -37,8 +37,9 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: SECURITY_HEADERS },
-      // Invite links carry a secret token that must not leak to other sites
+      // Invite and password reset links carry a secret token that must not leak to other sites
       { source: "/portal/:path*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
+      { source: "/reset-password", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
     ];
   },
   // The engaged couples page used to be called "successes"
