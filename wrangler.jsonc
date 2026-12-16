@@ -1,12 +1,14 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shadchones",
-  "main": ".open-next/worker.js",
+  "main": "worker.js",
   // Keeps the bundle under the 3 MiB free-plan limit
   "minify": true,
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  // Daily reminders and wedding updates, at 06:00 Israel winter time
+  "triggers": { "crons": ["0 4 * * *"] },
   "observability": { "enabled": true },
   "d1_databases": [
     { "binding": "DB", "database_name": "shadchones", "migrations_dir": "migrations" }
