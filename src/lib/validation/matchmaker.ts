@@ -1,16 +1,27 @@
 import { z } from "zod";
 import { emailField, optionalPhone, optionalText, requiredText } from "./fields";
 
+const newPassword = z.string().min(8, "סיסמה של 8 תווים לפחות").max(200);
+
 export const registerSchema = z.object({
   name: requiredText("שם"),
   email: emailField,
-  password: z.string().min(8, "סיסמה של 8 תווים לפחות").max(200),
+  password: newPassword,
 });
 
 export const loginSchema = z.object({
   email: emailField,
   password: z.string().min(1, "נא למלא סיסמה"),
 });
+
+export const changePasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, "נא למלא את הסיסמה הנוכחית"),
+    newPassword,
+    confirmPassword: z.string(),
+  })
+  .refine((v) => v.newPassword === v.confirmPassword, { path: ["confirmPassword"], message: "הסיסמאות לא זהות" })
+  .refine((v) => v.newPassword !== v.currentPassword, { path: ["newPassword"], message: "הסיסמה החדשה זהה לנוכחית" });
 
 export const profileSchema = z.object({
   name: requiredText("שם"),
