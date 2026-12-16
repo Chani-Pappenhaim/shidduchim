@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { parseForm, type FormState } from "@/lib/form-state";
 import { RESET_REQUESTED_MESSAGE } from "@/lib/password-reset";
 import { forgotPasswordSchema, resetPasswordSchema } from "@/lib/validation/matchmaker";
@@ -16,7 +17,8 @@ export async function forgotPasswordAction(_: FormState, formData: FormData): Pr
     [`forgot:ip:${await clientIp()}`, RATE_RULES.forgotPasswordPerIp],
   ]);
   if (!allowed) return { error: RATE_LIMITED_MESSAGE };
-  await requestPasswordReset(parsed.data.email);
+  // Looked up and mailed after the response, so its timing does not reveal whether the email has an account
+  after(() => requestPasswordReset(parsed.data.email));
   return { success: RESET_REQUESTED_MESSAGE };
 }
 

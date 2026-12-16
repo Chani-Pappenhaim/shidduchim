@@ -9,6 +9,7 @@ export async function deleteMatchmakerAccount(id: string, password: string): Pro
   if (!(await verifyPassword(password, passwordHash))) return false;
   const files = await db.candidateFile.findMany({ where: { candidate: { matchmakerId: id } }, select: { storageKey: true } });
   await db.matchmaker.delete({ where: { id } });
-  await removeStoredFiles(files.map((file) => file.storageKey));
+  // The account is already gone; a file left behind in storage must not turn that into an error for the user
+  await removeStoredFiles(files.map((file) => file.storageKey)).catch((error) => console.error("[account] stored files not removed", error));
   return true;
 }
