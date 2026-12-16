@@ -7,10 +7,13 @@ import { formatDateTime } from "@/lib/format";
 import { withQuery } from "@/lib/routes";
 import { feedbackKindLabel, type FeedbackKindValue } from "@/lib/validation/feedback";
 import { pageNumberSchema } from "@/lib/validation/fields";
-import { requireAdmin } from "@/server/auth/admin";
+import { isSignedInAdmin, requireAdmin } from "@/server/auth/admin";
 import { listAllFeedback } from "@/server/services/feedback-service";
 
-export const metadata: Metadata = { title: "משובים מהשדכנים" };
+// Everyone else sees the not-found title, so the tab does not reveal the page
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await isSignedInAdmin()) ? "משובים מהשדכנים" : "הדף לא נמצא" };
+}
 
 function feedbackCountLabel(total: number): string {
   if (total === 0) return "עוד לא התקבלו הודעות";
