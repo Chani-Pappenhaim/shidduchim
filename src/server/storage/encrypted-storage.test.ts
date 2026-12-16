@@ -37,4 +37,17 @@ describe("encryptedStorage", () => {
     await encrypted.remove("old.jpg");
     expect(files.has("old.jpg")).toBe(false);
   });
+
+  it("encrypts an old file in place, once", async () => {
+    const { files, storage } = memoryStorage();
+    files.set("old.pdf", Buffer.from("%PDF old"));
+    const encrypted = encryptedStorage(storage);
+    expect(await encrypted.encryptInPlace("old.pdf")).toBe(true);
+    const stored = files.get("old.pdf")!;
+    expect(isEncryptedFile(stored)).toBe(true);
+    await encrypted.encryptInPlace("old.pdf");
+    expect(files.get("old.pdf")!.equals(stored)).toBe(true);
+    expect((await encrypted.get("old.pdf"))!.toString()).toBe("%PDF old");
+    expect(await encrypted.encryptInPlace("missing")).toBe(false);
+  });
 });

@@ -1,7 +1,7 @@
 import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { env } from "@/server/env";
-import { encryptedStorage } from "./encrypted-storage";
+import { type EncryptedFileStorage, encryptedStorage } from "./encrypted-storage";
 import { KvFileStorage } from "./kv-storage";
 import { S3FileStorage } from "./s3-storage";
 import type { FileStorage } from "./types";
@@ -21,13 +21,14 @@ function createStorage(): FileStorage {
   });
 }
 
-let instance: FileStorage | undefined;
+let instance: EncryptedFileStorage | undefined;
 // Every file is encrypted with the server key before it reaches the provider
 const current = () => (instance ??= encryptedStorage(createStorage()));
 
 // Chosen on first use, so the build never needs the runtime secrets
-export const storage: FileStorage = {
+export const storage: EncryptedFileStorage = {
   put: (key, data) => current().put(key, data),
   get: (key) => current().get(key),
   remove: (key) => current().remove(key),
+  encryptInPlace: (key) => current().encryptInPlace(key),
 };
