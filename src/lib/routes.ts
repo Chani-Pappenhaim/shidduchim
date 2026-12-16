@@ -44,4 +44,6 @@ export const routes = {
   reminders: "/reminders",
   file: (id: string) => `/api/files/${id}`,
   portal: (token: string) => `/portal/${token}`,
+  forgotPassword: "/forgot-password",
+  resetPassword: (token: string) => `/reset-password?token=${encodeURIComponent(token)}`,
 };
