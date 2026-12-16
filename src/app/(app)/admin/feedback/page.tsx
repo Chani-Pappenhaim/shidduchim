@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AdminTabs } from "@/components/admin/admin-tabs";
 import { Badge, type Tone } from "@/components/ui/badge";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
@@ -31,6 +32,7 @@ export default async function AdminFeedbackPage({ searchParams }: { searchParams
   return (
     <>
       <PageHeader title="משובים" subtitle={feedbackCountLabel(total)} />
+      <AdminTabs current="feedback" />
       {items.length === 0 ? (
         <EmptyState title="אין עדיין משובים">הודעות שהשדכנים שולחים מכפתור ״שדכי לנו רעיון״ יופיעו כאן</EmptyState>
       ) : (

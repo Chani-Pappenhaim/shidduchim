@@ -17,7 +17,7 @@ const NAV = [
 ];
 
 // Top bar that condenses into a floating pill once the page scrolls
-// Admins also get a link to the feedback that matchmakers sent
+// Admins also get a link to the admin pages: usage numbers and feedback
 export function AppHeader({ name, isAdmin = false }: { name: string; isAdmin?: boolean }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
@@ -61,15 +61,15 @@ export function AppHeader({ name, isAdmin = false }: { name: string; isAdmin?: b
             הפרופיל שלי
           </Link>
           {isAdmin && (
-            <Link href="/admin/feedback" className={cn("px-3 py-2 text-[15px] font-medium sm:hidden", pathname.startsWith("/admin") ? "bg-lime" : "hover:bg-mist")}>
-              משובים
+            <Link href="/admin/stats" className={cn("px-3 py-2 text-[15px] font-medium sm:hidden", pathname.startsWith("/admin") ? "bg-lime" : "hover:bg-mist")}>
+              ניהול
             </Link>
           )}
         </nav>
         <div className="flex items-center gap-1">
           {isAdmin && (
-            <Link href="/admin/feedback" className={cn("hidden px-3 py-2 text-sm hover:bg-mist sm:block", pathname.startsWith("/admin") && "bg-lime")}>
-              משובים
+            <Link href="/admin/stats" className={cn("hidden px-3 py-2 text-sm hover:bg-mist sm:block", pathname.startsWith("/admin") && "bg-lime")}>
+              ניהול
             </Link>
           )}
           <Link href="/profile" className={cn("hidden px-3 py-2 text-sm hover:bg-mist sm:block", pathname === "/profile" && "bg-lime")}>
