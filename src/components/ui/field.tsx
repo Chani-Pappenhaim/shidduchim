@@ -1,12 +1,12 @@
 import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-const control =
+export const control =
   "w-full border-2 border-ink bg-paper px-3 py-2.5 text-base text-ink placeholder:text-muted focus:outline-none focus:shadow-[4px_4px_0_0_var(--color-lime)] aria-[invalid=true]:border-danger";
 
-type FieldProps = { label: string; error?: string[] | string; hint?: string; className?: string };
+export type FieldProps = { label: string; error?: string[] | string; hint?: string; className?: string };
 
-function FieldShell({ label, error, hint, className, htmlFor, children }: FieldProps & { htmlFor: string; children: ReactNode }) {
+export function FieldShell({ label, error, hint, className, htmlFor, children }: FieldProps & { htmlFor: string; children: ReactNode }) {
   const message = Array.isArray(error) ? error[0] : error;
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
