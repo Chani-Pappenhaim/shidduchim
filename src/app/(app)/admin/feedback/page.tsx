@@ -29,7 +29,7 @@ export default async function AdminFeedbackPage({ searchParams }: { searchParams
     <>
       <PageHeader title="משובים" subtitle={feedbackCountLabel(total)} />
       {items.length === 0 ? (
-        <EmptyState title="אין עדיין משובים">הודעות שהשדכנים שולחים מכפתור המשוב יופיעו כאן</EmptyState>
+        <EmptyState title="אין עדיין משובים">הודעות שהשדכנים שולחים מכפתור "שדכי לנו רעיון" יופיעו כאן</EmptyState>
       ) : (
         <ul className="flex flex-col gap-4">
           {items.map((item) => (
