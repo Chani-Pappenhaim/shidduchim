@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { changePasswordSchema } from "./matchmaker";
+import { changePasswordSchema, deleteAccountSchema } from "./matchmaker";
 
 const valid = { currentPassword: "old-secret", newPassword: "new-secret-1", confirmPassword: "new-secret-1" };
 
@@ -16,5 +16,12 @@ describe("changePasswordSchema", () => {
     const result = changePasswordSchema.safeParse({ ...valid, ...change });
     expect(result.success).toBe(false);
     expect(result.error?.issues.map((issue) => issue.path[0])).toContain(field);
+  });
+});
+
+describe("deleteAccountSchema", () => {
+  it("needs the password to confirm", () => {
+    expect(deleteAccountSchema.safeParse({ password: "" }).success).toBe(false);
+    expect(deleteAccountSchema.safeParse({ password: "secret" }).success).toBe(true);
   });
 });

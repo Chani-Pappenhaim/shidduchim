@@ -23,6 +23,10 @@ export const changePasswordSchema = z
   .refine((v) => v.newPassword === v.confirmPassword, { path: ["confirmPassword"], message: "הסיסמאות לא זהות" })
   .refine((v) => v.newPassword !== v.currentPassword, { path: ["newPassword"], message: "הסיסמה החדשה זהה לנוכחית" });
 
+export const deleteAccountSchema = z.object({
+  password: z.string().min(1, "נא למלא את הסיסמה כדי לאשר את המחיקה"),
+});
+
 export const profileSchema = z.object({
   name: requiredText("שם"),
   phone: optionalPhone,
