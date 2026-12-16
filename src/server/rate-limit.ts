@@ -10,6 +10,7 @@ export const RATE_RULES = {
   registerPerIp: { limit: 5, windowSeconds: 60 * 60 },
   invitePerMatchmaker: { limit: 30, windowSeconds: 24 * 60 * 60 },
   portalCodePerIp: { limit: 20, windowSeconds: 60 * 60 },
+  feedbackPerMatchmaker: { limit: 20, windowSeconds: 24 * 60 * 60 },
 } satisfies Record<string, RateRule>;
 
 export const RATE_LIMITED_MESSAGE = "יותר מדי ניסיונות. כדאי לנסות שוב בעוד כמה דקות";
