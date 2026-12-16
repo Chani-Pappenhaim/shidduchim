@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "shadchones",
-  "main": "worker.ts",
+  "main": "worker.js",
   // Keeps the bundle under the 3 MiB free-plan limit
   "minify": true,
   "compatibility_date": "2026-09-01",
