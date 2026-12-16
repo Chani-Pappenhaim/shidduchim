@@ -29,8 +29,23 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
-## Deploy on Vercel
+## Deploy on Cloudflare Workers
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+`npm run deploy` builds the app with OpenNext and deploys it. The daily job (`/api/cron/daily`) runs from the cron trigger in `wrangler.jsonc`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To try the built worker and its daily job locally, put `SESSION_SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET` and `APP_URL=http://localhost:8787` in `.dev.vars`, then:
+
+```bash
+npx opennextjs-cloudflare build
+npx wrangler dev --test-scheduled
+curl "http://127.0.0.1:8787/__scheduled?cron=0+4+*+*+*"
+```
+
+### Windows: build from a path without Hebrew letters
+
+On Node 22, `fs.cpSync` copies nothing, without an error, into a folder whose path has non-ASCII letters. The OpenNext build then fails with `ENOENT ... open-next.config.edge.mjs`. Map the parent folder to a drive letter and build from there (not from the drive root, where TypeScript finds no files):
+
+```powershell
+subst W: "<the folder that holds the project>"
+cd W:\ksharim
+```
