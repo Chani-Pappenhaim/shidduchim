@@ -30,6 +30,8 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // Do not write AGENTS.md into the project on `next dev`
+  agentRules: false,
   // Lets the dev server be opened as 127.0.0.1 as well as localhost
   allowedDevOrigins: ["127.0.0.1"],
   async headers() {
@@ -60,6 +62,8 @@ const nextConfig: NextConfig = {
     return config;
   },
   experimental: {
+    // Do not write upgrade notes into the project on `next dev`
+    agentUpgrade: false,
     // Candidate forms carry a photo and a resume file
     serverActions: { bodySizeLimit: "16mb" },
     // Tabs visited in the last half minute reopen instantly; every save still refreshes them
