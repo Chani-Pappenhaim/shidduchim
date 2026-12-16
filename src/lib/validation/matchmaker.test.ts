@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { changePasswordSchema, deleteAccountSchema } from "./matchmaker";
+import { changePasswordSchema, deleteAccountSchema, forgotPasswordSchema, resetPasswordSchema } from "./matchmaker";
 
 const valid = { currentPassword: "old-secret", newPassword: "new-secret-1", confirmPassword: "new-secret-1" };
 
@@ -23,5 +23,30 @@ describe("deleteAccountSchema", () => {
   it("needs the password to confirm", () => {
     expect(deleteAccountSchema.safeParse({ password: "" }).success).toBe(false);
     expect(deleteAccountSchema.safeParse({ password: "secret" }).success).toBe(true);
+  });
+});
+
+describe("forgotPasswordSchema", () => {
+  it("normalizes the email and rejects a malformed one", () => {
+    expect(forgotPasswordSchema.parse({ email: " Rachel@Example.com " })).toEqual({ email: "rachel@example.com" });
+    expect(forgotPasswordSchema.safeParse({ email: "not-an-email" }).success).toBe(false);
+  });
+});
+
+describe("resetPasswordSchema", () => {
+  const valid = { token: "abc", newPassword: "new-secret-1", confirmPassword: "new-secret-1" };
+
+  it("accepts a confirmed new password with its link token", () => {
+    expect(resetPasswordSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it.each([
+    ["a missing token", { token: "" }, "token"],
+    ["a short password", { newPassword: "short", confirmPassword: "short" }, "newPassword"],
+    ["a confirmation that does not match", { confirmPassword: "other-secret" }, "confirmPassword"],
+  ])("rejects %s", (_, change, field) => {
+    const result = resetPasswordSchema.safeParse({ ...valid, ...change });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0].path).toEqual([field]);
   });
 });
