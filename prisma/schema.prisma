@@ -37,6 +37,13 @@ enum IntroductionEventType {
   EMAIL_SENT
 }
 
+enum FeedbackKind {
+  IDEA
+  BUG
+  PRAISE
+  OTHER
+}
+
 enum FileKind {
   PHOTO
   RESUME
@@ -60,6 +67,7 @@ model Matchmaker {
   introductions  Introduction[]
   engagements    Engagement[]
   reminders      Reminder[]
+  feedback       Feedback[]
   mailConnection MailConnection?
 }
 
@@ -260,4 +268,19 @@ model RateLimit {
   count       Int
 
   @@index([windowStart])
+}
+
+// A note a matchmaker sent about the site itself: an idea, a problem or a kind word
+model Feedback {
+  id           String       @id @default(cuid())
+  matchmakerId String
+  kind         FeedbackKind
+  message      String
+  page         String?
+  createdAt    DateTime     @default(now())
+
+  matchmaker Matchmaker @relation(fields: [matchmakerId], references: [id], onDelete: Cascade)
+
+  @@index([createdAt])
+  @@index([matchmakerId])
 }
