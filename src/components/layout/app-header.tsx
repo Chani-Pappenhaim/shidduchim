@@ -56,6 +56,15 @@ export function AppHeader({ name, isAdmin = false }: { name: string; isAdmin?: b
               </Link>
             );
           })}
+          {/* On phones the profile and admin links live in the menu */}
+          <Link href="/profile" className={cn("px-3 py-2 text-[15px] font-medium sm:hidden", pathname === "/profile" ? "bg-lime" : "hover:bg-mist")}>
+            הפרופיל שלי
+          </Link>
+          {isAdmin && (
+            <Link href="/admin/feedback" className={cn("px-3 py-2 text-[15px] font-medium sm:hidden", pathname.startsWith("/admin") ? "bg-lime" : "hover:bg-mist")}>
+              משובים
+            </Link>
+          )}
         </nav>
         <div className="flex items-center gap-1">
           {isAdmin && (
