@@ -68,6 +68,7 @@ model Matchmaker {
   engagements    Engagement[]
   reminders      Reminder[]
   feedback       Feedback[]
+  passwordResets PasswordReset[]
   mailConnection MailConnection?
 }
 
@@ -283,4 +284,19 @@ model Feedback {
 
   @@index([createdAt])
   @@index([matchmakerId])
+}
+
+// One-time link for setting a new password; only the token's hash is stored
+model PasswordReset {
+  id           String    @id @default(cuid())
+  matchmakerId String
+  tokenHash    String    @unique
+  expiresAt    DateTime
+  usedAt       DateTime?
+  createdAt    DateTime  @default(now())
+
+  matchmaker Matchmaker @relation(fields: [matchmakerId], references: [id], onDelete: Cascade)
+
+  @@index([matchmakerId])
+  @@index([expiresAt])
 }
