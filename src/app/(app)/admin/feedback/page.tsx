@@ -12,6 +12,11 @@ import { listAllFeedback } from "@/server/services/feedback-service";
 
 export const metadata: Metadata = { title: "משובים מהשדכנים" };
 
+function feedbackCountLabel(total: number): string {
+  if (total === 0) return "עוד לא התקבלו הודעות";
+  return total === 1 ? "הודעה אחת מהשדכנים" : `${total} הודעות מהשדכנים`;
+}
+
 const KIND_TONES: Record<FeedbackKindValue, Tone> = { IDEA: "lime", BUG: "coral", PRAISE: "teal", OTHER: "mist" };
 
 // Site admins read every message matchmakers sent through the feedback button
@@ -22,7 +27,7 @@ export default async function AdminFeedbackPage({ searchParams }: { searchParams
 
   return (
     <>
-      <PageHeader title="משובים" subtitle={total > 0 ? `${total} הודעות מהשדכנים` : "עוד לא התקבלו הודעות"} />
+      <PageHeader title="משובים" subtitle={feedbackCountLabel(total)} />
       {items.length === 0 ? (
         <EmptyState title="אין עדיין משובים">הודעות שהשדכנים שולחים מכפתור המשוב יופיעו כאן</EmptyState>
       ) : (
