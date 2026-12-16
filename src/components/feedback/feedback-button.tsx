@@ -25,7 +25,7 @@ export function FeedbackButton() {
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className="fixed bottom-4 left-4 z-30 border-2 border-ink bg-lime px-4 py-2 text-sm font-bold shadow-pop transition-transform hover:-translate-y-0.5 print:hidden"
+        className="fixed bottom-14 left-4 z-30 border-2 border-ink bg-lime px-4 py-2 text-sm font-bold shadow-pop transition-transform hover:-translate-y-0.5 print:hidden"
       >
         שדכי לנו רעיון
       </button>
