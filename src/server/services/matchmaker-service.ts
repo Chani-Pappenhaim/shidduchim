@@ -21,6 +21,17 @@ export async function authenticateMatchmaker(email: string, password: string): P
   return valid && matchmaker ? matchmaker.id : null;
 }
 
+// Replaces the password after checking the current one, and signs out every other device
+export async function changePassword(id: string, currentPassword: string, newPassword: string): Promise<boolean> {
+  const { passwordHash } = await db.matchmaker.findUniqueOrThrow({ where: { id }, select: { passwordHash: true } });
+  if (!(await verifyPassword(currentPassword, passwordHash))) return false;
+  await db.matchmaker.update({
+    where: { id },
+    data: { passwordHash: await hashPassword(newPassword), sessionVersion: { increment: 1 } },
+  });
+  return true;
+}
+
 export async function getSessionVersion(id: string): Promise<number | null> {
   const matchmaker = await db.matchmaker.findUnique({ where: { id }, select: { sessionVersion: true } });
   return matchmaker?.sessionVersion ?? null;

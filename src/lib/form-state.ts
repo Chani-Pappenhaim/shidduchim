@@ -10,7 +10,7 @@ export type FormState = {
 
 export const emptyFormState: FormState = {};
 
-const SECRET_FIELDS = new Set(["password"]);
+const SECRET_FIELDS = new Set(["password", "currentPassword", "newPassword", "confirmPassword"]);
 
 // Text entries of a submitted form; secrets are never echoed back to the page
 export function formValues(formData: FormData): Record<string, string> {
