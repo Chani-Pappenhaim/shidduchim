@@ -49,9 +49,16 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/dashboard", permanent: false },
     ];
   },
-  // The Prisma query engine is a Workers wasm module; leave it for the Workers bundler to load
-  webpack(config, { isServer, nextRuntime }) {
-    if (isServer && nextRuntime === "nodejs") {
+  // The Prisma query engine is a Workers wasm module: the Workers bundler loads it, and `next dev` compiles it in Node
+  webpack(config, { isServer, nextRuntime, dev }) {
+    if (isServer && nextRuntime === "nodejs" && dev) {
+      config.module.rules.push({
+        test: /\.wasm$/,
+        resourceQuery: /module/,
+        type: "javascript/auto",
+        use: [{ loader: path.resolve("tools/wasm-module-loader.cjs") }],
+      });
+    } else if (isServer && nextRuntime === "nodejs") {
       config.externals.push(
         ({ context, request }: { context?: string; request?: string }, callback: (err?: Error, result?: string) => void) =>
           request?.endsWith(".wasm?module") && context
