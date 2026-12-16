@@ -4,6 +4,16 @@ import { useState, type ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 import { control, FieldShell, type FieldProps } from "./field";
 
+function EyeIcon({ crossed }: { crossed: boolean }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+      <circle cx="12" cy="12" r="3" />
+      {crossed && <path d="M3 3l18 18" />}
+    </svg>
+  );
+}
+
 // Password input with a button that shows or hides what was typed
 export function PasswordField({ label, error, hint, className, id, name, ...props }: FieldProps & Omit<ComponentProps<"input">, "type">) {
   const fieldId = id ?? name!;
@@ -15,21 +25,22 @@ export function PasswordField({ label, error, hint, className, id, name, ...prop
           id={fieldId}
           name={name}
           type={visible ? "text" : "password"}
-          dir="ltr"
           spellCheck={false}
           autoCapitalize="off"
           aria-invalid={!!error || undefined}
-          className={cn(control, "ps-24")}
+          className={cn(control, "pl-12")}
           {...props}
         />
         <button
           type="button"
           onClick={() => setVisible(!visible)}
+          aria-label={visible ? "הסתרת הסיסמה" : "הצגת הסיסמה"}
           aria-pressed={visible}
           aria-controls={fieldId}
-          className="absolute inset-y-0 left-0 px-3 text-sm font-medium underline-offset-2 hover:underline"
+          title={visible ? "הסתרת הסיסמה" : "הצגת הסיסמה"}
+          className="absolute inset-y-0 left-0 flex w-11 items-center justify-center text-muted hover:text-ink"
         >
-          {visible ? "הסתרה" : "הצגת סיסמה"}
+          <EyeIcon crossed={visible} />
         </button>
       </div>
     </FieldShell>
