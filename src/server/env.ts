@@ -13,6 +13,8 @@ const envSchema = z.object({
   GOOGLE_CLIENT_ID: z.string().optional(),
   GOOGLE_CLIENT_SECRET: z.string().optional(),
   CRON_SECRET: z.string().optional(),
+  // Comma-separated emails of the site's admins, who can read the feedback matchmakers send
+  ADMIN_EMAILS: z.string().optional(),
   S3_ENDPOINT: z.url().optional(),
   S3_REGION: z.string().optional(),
   S3_BUCKET: z.string().optional(),
