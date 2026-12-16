@@ -9,7 +9,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { emptyFormState, fieldValue } from "@/lib/form-state";
 import { FEEDBACK_KINDS } from "@/lib/validation/feedback";
 
-// Floating button that opens a short form for ideas, problems or kind words about the site
+// Floating "שדכי לנו רעיון" button that opens a short form for ideas, problems or kind words about the site
 export function FeedbackButton() {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
@@ -27,7 +27,7 @@ export function FeedbackButton() {
         onClick={() => dialog.current?.showModal()}
         className="fixed bottom-4 left-4 z-30 border-2 border-ink bg-lime px-4 py-2 text-sm font-bold shadow-pop transition-transform hover:-translate-y-0.5 print:hidden"
       >
-        משוב על האתר
+        שדכי לנו רעיון
       </button>
       <dialog
         ref={dialog}
@@ -38,13 +38,13 @@ export function FeedbackButton() {
         <form ref={form} action={action} className="flex flex-col gap-4 p-6">
           <div className="flex items-start justify-between gap-4">
             <h2 id="feedback-title" className="font-display text-2xl">
-              מה דעתך על האתר?
+              שדכי לנו רעיון
             </h2>
             <button type="button" aria-label="סגירה" onClick={() => dialog.current?.close()} className="px-2 text-xl">
               ✕
             </button>
           </div>
-          <p className="text-sm text-muted">רעיון, תקלה או סתם מילה טובה. ההודעה מגיעה ישירות לצוות האתר.</p>
+          <p className="text-sm text-muted">רעיון טוב הוא כמו שידוך טוב - רק צריך להכיר אותו. ספרי לנו מה לשפר, מה לא עובד או מה אהבת.</p>
           <input type="hidden" name="page" value={pathname} />
           <SelectField label="סוג" name="kind" defaultValue={fieldValue(state, "kind", "IDEA")} error={state.fieldErrors?.kind}>
             {FEEDBACK_KINDS.map((kind) => (
