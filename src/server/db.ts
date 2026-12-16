@@ -2,12 +2,14 @@ import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { PrismaD1 } from "@prisma/adapter-d1";
 import { type Prisma, PrismaClient } from "@/generated/prisma/client";
+import { fieldEncryption } from "./field-encryption";
 
 let client: PrismaClient | undefined;
 
-// The D1 binding only exists once the worker runs, so the client is created on first use
+// The D1 binding only exists once the worker runs, so the client is created on first use.
+// Sensitive fields are encrypted on write and decrypted on read; the extension leaves the client's types unchanged.
 function getClient(): PrismaClient {
-  client ??= new PrismaClient({ adapter: new PrismaD1(getCloudflareContext().env.DB) });
+  client ??= new PrismaClient({ adapter: new PrismaD1(getCloudflareContext().env.DB) }).$extends(fieldEncryption) as unknown as PrismaClient;
   return client;
 }
 

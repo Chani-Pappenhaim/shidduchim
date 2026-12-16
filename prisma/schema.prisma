@@ -128,11 +128,14 @@ model CandidateFile {
   originalName String
   mimeType     String
   sizeBytes    Int
+  // False only for files stored before encryption, until the daily job encrypts them
+  encrypted    Boolean  @default(false)
   createdAt    DateTime @default(now())
 
   candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
 
   @@unique([candidateId, kind])
+  @@index([encrypted])
 }
 
 // Free-text notes visible only to the matchmaker

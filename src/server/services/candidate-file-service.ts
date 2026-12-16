@@ -23,7 +23,7 @@ export async function replaceCandidateFile(candidateId: string, kind: FileKind, 
   await storage.put(storageKey, Buffer.from(await file.arrayBuffer()));
 
   const previous = await db.candidateFile.findUnique({ where: { candidateId_kind: { candidateId, kind } } });
-  const data = { storageKey, originalName: file.name, mimeType: file.type, sizeBytes: file.size };
+  const data = { storageKey, originalName: file.name, mimeType: file.type, sizeBytes: file.size, encrypted: true };
   await db.candidateFile.upsert({ where: { candidateId_kind: { candidateId, kind } }, create: { candidateId, kind, ...data }, update: data });
   if (previous) await storage.remove(previous.storageKey);
 }
