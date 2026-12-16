@@ -20,7 +20,9 @@ const NAV = [
 export function AppHeader({ name }: { name: string }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  // The page the mobile menu was opened on; moving to another page closes it
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -28,8 +30,6 @@ export function AppHeader({ name }: { name: string }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3">
@@ -68,7 +68,7 @@ export function AppHeader({ name }: { name: string }) {
             className="px-3 py-2 text-xl lg:hidden"
             aria-label="תפריט"
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpenOn(open ? null : pathname)}
           >
             ☰
           </button>
