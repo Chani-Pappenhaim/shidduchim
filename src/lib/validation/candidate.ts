@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { CandidateStatus, Side } from "@/generated/prisma/enums";
 import { MANUAL_STATUSES } from "@/lib/candidates";
-import { optionalDate, optionalEmail, optionalInt, optionalPhone, optionalText, requiredText } from "./fields";
+import { optionalDate, optionalEmail, optionalInt, optionalPhone, optionalText, pageNumberSchema, requiredText } from "./fields";
 
 export const candidateSchema = z.object({
   side: z.enum(Side),
@@ -41,7 +41,7 @@ export const candidateFiltersSchema = z.object({
   community: filterText,
   occupation: filterText,
   notProposed: z.literal("1").optional().catch(undefined),
-  page: z.coerce.number().int().min(1).catch(1).default(1),
+  page: pageNumberSchema,
 });
 
 export const ADVANCED_FILTER_KEYS = ["minAge", "maxAge", "minHeight", "maxHeight", "city", "community", "occupation", "notProposed"] as const;
