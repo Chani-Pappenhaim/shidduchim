@@ -142,3 +142,42 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Developer signature: the name types itself out, rests, then erases, with a blinking caret */
+.dev-signature-text {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  border-left: 1px solid transparent;
+  animation:
+    dev-signature-type 4s steps(20) infinite,
+    dev-signature-caret 0.7s step-end infinite;
+}
+
+@keyframes dev-signature-type {
+  0% {
+    width: 0;
+  }
+  22%,
+  72% {
+    width: calc(var(--sig-chars, 20) * 1ch);
+  }
+  94%,
+  100% {
+    width: 0;
+  }
+}
+
+@keyframes dev-signature-caret {
+  50% {
+    border-color: var(--color-coral);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-signature-text {
+    animation: none;
+    width: auto;
+  }
+}
