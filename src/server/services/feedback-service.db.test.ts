@@ -2,7 +2,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest
 import { db } from "@/server/db";
 import { createFeedback, FEEDBACK_PAGE_SIZE, listAllFeedback, notifyAdminsOfFeedback } from "./feedback-service";
 
-const mail = vi.hoisted(() => ({ enabled: true, sendSystemMail: vi.fn(async () => {}) }));
+const mail = vi.hoisted(() => ({ enabled: true, sendSystemMail: vi.fn<(message: { to: string }) => Promise<void>>(async () => {}) }));
 vi.mock("@/server/mail/system-mailer", () => ({ isSystemMailEnabled: () => mail.enabled, sendSystemMail: mail.sendSystemMail }));
 const admins = vi.hoisted(() => ({ value: "boss@admin.test, Second@Admin.test" as string | undefined }));
 vi.mock("@/server/env", async (original) => {
@@ -69,7 +69,7 @@ describe("alerting the admins", () => {
   it("emails every admin, with replies going to the sender", async () => {
     const sent = await notifyAdminsOfFeedback(matchmakerId, { kind: "BUG", message: "לא נשמר", page: "/reminders" });
     expect(sent).toBe(2);
-    expect(mail.sendSystemMail.mock.calls.map(([message]) => (message as { to: string }).to).sort()).toEqual(["boss@admin.test", "second@admin.test"]);
+    expect(mail.sendSystemMail.mock.calls.map(([message]) => message.to).sort()).toEqual(["boss@admin.test", "second@admin.test"]);
     expect(mail.sendSystemMail).toHaveBeenCalledWith(expect.objectContaining({ replyTo: `feedback-${RUN}@engagement.test`, subject: "שדכונס: משהו לא עובד מחנה" }));
   });
 
