@@ -1,6 +1,20 @@
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { db } from "@/server/db";
-import { createFeedback, FEEDBACK_PAGE_SIZE, listAllFeedback } from "./feedback-service";
+import { createFeedback, FEEDBACK_PAGE_SIZE, listAllFeedback, notifyAdminsOfFeedback } from "./feedback-service";
+
+const mail = vi.hoisted(() => ({ enabled: true, sendSystemMail: vi.fn(async () => {}) }));
+vi.mock("@/server/mail/system-mailer", () => ({ isSystemMailEnabled: () => mail.enabled, sendSystemMail: mail.sendSystemMail }));
+const admins = vi.hoisted(() => ({ value: "boss@admin.test, Second@Admin.test" as string | undefined }));
+vi.mock("@/server/env", async (original) => {
+  const { env } = await original<typeof import("@/server/env")>();
+  return { env: new Proxy(env, { get: (target, key) => (key === "ADMIN_EMAILS" ? admins.value : Reflect.get(target, key)) }) };
+});
+
+afterEach(() => {
+  mail.sendSystemMail.mockClear();
+  mail.enabled = true;
+  admins.value = "boss@admin.test, Second@Admin.test";
+});
 
 const RUN = Date.now().toString(36);
 let matchmakerId: string;
@@ -48,5 +62,23 @@ describe("reading all feedback", () => {
     const { pageCount, total } = await listAllFeedback(1);
     expect(pageCount).toBe(Math.max(1, Math.ceil(total / FEEDBACK_PAGE_SIZE)));
     expect((await listAllFeedback(pageCount + 1)).items).toEqual([]);
+  });
+});
+
+describe("alerting the admins", () => {
+  it("emails every admin, with replies going to the sender", async () => {
+    const sent = await notifyAdminsOfFeedback(matchmakerId, { kind: "BUG", message: "לא נשמר", page: "/reminders" });
+    expect(sent).toBe(2);
+    expect(mail.sendSystemMail.mock.calls.map(([message]) => (message as { to: string }).to).sort()).toEqual(["boss@admin.test", "second@admin.test"]);
+    expect(mail.sendSystemMail).toHaveBeenCalledWith(expect.objectContaining({ replyTo: `feedback-${RUN}@engagement.test`, subject: "שדכונס: משהו לא עובד מחנה" }));
+  });
+
+  it("sends nothing without admins or without mail", async () => {
+    admins.value = undefined;
+    expect(await notifyAdminsOfFeedback(matchmakerId, { kind: "IDEA", message: "רעיון" })).toBe(0);
+    admins.value = "boss@admin.test";
+    mail.enabled = false;
+    expect(await notifyAdminsOfFeedback(matchmakerId, { kind: "IDEA", message: "רעיון" })).toBe(0);
+    expect(mail.sendSystemMail).not.toHaveBeenCalled();
   });
 });
