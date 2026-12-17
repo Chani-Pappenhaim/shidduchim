@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { LoginForm } from "@/components/auth/login-form";
 import { FormMessage } from "@/components/ui/form-message";
 import { routes } from "@/lib/routes";
+import { isSystemMailEnabled } from "@/server/mail/system-mailer";
 
 export const metadata: Metadata = { title: "כניסה" };
 
@@ -15,11 +16,13 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       {deleted && <FormMessage message="החשבון וכל המידע שבו נמחקו. תודה שהיית איתנו." tone="success" />}
       {reset && <FormMessage message="הסיסמה החדשה נשמרה. אפשר להיכנס איתה." tone="success" />}
       <LoginForm next={next} />
-      <p className="mt-4 text-sm">
-        <Link href={routes.forgotPassword} className="text-muted underline underline-offset-4 hover:text-ink">
-          שכחתי סיסמה
-        </Link>
-      </p>
+      {isSystemMailEnabled() && (
+        <p className="mt-4 text-sm">
+          <Link href={routes.forgotPassword} className="text-muted underline underline-offset-4 hover:text-ink">
+            שכחתי סיסמה
+          </Link>
+        </p>
+      )}
       <p className="mt-6 text-sm text-muted">
         עוד אין לך חשבון?{" "}
         <Link href="/register" className="font-medium text-ink underline underline-offset-4">

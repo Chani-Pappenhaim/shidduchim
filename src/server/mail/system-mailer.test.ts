@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { sendSystemMail } from "./system-mailer";
+import { isSystemMailEnabled, sendSystemMail } from "./system-mailer";
 
 const env = vi.hoisted(() => ({ BREVO_API_KEY: undefined as string | undefined, MAIL_FROM: "שדכונס <no-reply@example.com>" }));
 vi.mock("@/server/env", () => ({ env }));
@@ -45,5 +45,13 @@ describe("sendSystemMail", () => {
     const printed = vi.spyOn(console, "info").mockImplementation(() => {});
     await sendSystemMail(message);
     expect(String(printed.mock.calls[0][0])).toContain("123456");
+  });
+});
+
+describe("isSystemMailEnabled", () => {
+  it("is on only once a Brevo key is set", () => {
+    expect(isSystemMailEnabled()).toBe(false);
+    env.BREVO_API_KEY = "test-key";
+    expect(isSystemMailEnabled()).toBe(true);
   });
 });
