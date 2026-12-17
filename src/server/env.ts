@@ -5,7 +5,7 @@ const envSchema = z.object({
   SESSION_SECRET: z.string().min(32),
   ENCRYPTION_KEY: z.string().regex(/^[0-9a-f]{64}$/i, "Must be 64 hex characters"),
   APP_URL: z.url().default("http://localhost:3000"),
-  // System mail (codes, digests, password resets) goes out through Brevo; the sender must be verified there
+  // System mail (codes, password resets, feedback alerts) goes out through Brevo; the sender must be verified there
   BREVO_API_KEY: z.string().optional(),
   MAIL_FROM: z.string().default("שדכונס <no-reply@example.com>"),
   GOOGLE_CLIENT_ID: z.string().optional(),
