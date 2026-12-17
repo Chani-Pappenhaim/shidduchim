@@ -31,7 +31,15 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 ## Deploy on Cloudflare Workers
 
-`npm run deploy` builds the app with OpenNext and deploys it. The daily job (`/api/cron/daily`) runs from the cron trigger in `wrangler.jsonc`.
+Every push to `main` deploys the site through Cloudflare Workers Builds, so only finished, ready work goes to `main`. The build settings in the Cloudflare dashboard are:
+
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npm run release` (applies pending D1 migrations, then deploys the worker)
+- Builds for non-production branches: off, since a preview would share the production database
+
+Migrations run before the new code goes live, so each one must only add tables or columns. Removing something takes two releases: first code that no longer uses it, then the migration that drops it.
+
+`npm run deploy` does the same build and release from a local machine. The daily job (`/api/cron/daily`) runs from the cron trigger in `wrangler.jsonc`.
 
 To try the built worker and its daily job locally, put `SESSION_SECRET`, `ENCRYPTION_KEY`, `CRON_SECRET` and `APP_URL=http://localhost:8787` in `.dev.vars`, then:
 
