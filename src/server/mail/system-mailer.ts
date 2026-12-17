@@ -6,6 +6,11 @@ export type MailMessage = OutgoingMail;
 
 const BREVO_URL = "https://api.brevo.com/v3/smtp/email";
 
+// Whether the app can send its own mail; screens that rely on it stay hidden until it can
+export function isSystemMailEnabled(): boolean {
+  return !!env.BREVO_API_KEY;
+}
+
 // Sends mail from the app's own address through Brevo. Without an API key, development prints the message to the log;
 // production logs only that it was not sent, since bodies carry sign-in codes and reset links
 export async function sendSystemMail(message: MailMessage): Promise<void> {

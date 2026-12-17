@@ -23,6 +23,7 @@ import { requireMatchmakerId } from "@/server/auth/session";
 import { getCandidate } from "@/server/services/candidate-service";
 import { engagementOf } from "@/server/services/engagement-service";
 import { introductionsOf } from "@/server/services/introduction-service";
+import { isSystemMailEnabled } from "@/server/mail/system-mailer";
 import { getInviteStatus } from "@/server/services/portal-service";
 import { listOpenReminders } from "@/server/services/reminder-service";
 
@@ -85,9 +86,12 @@ export default async function CandidatePage({ params }: Props) {
         <Section title="קבצים">
           <CandidateFiles candidateId={candidate.id} files={candidate.files} />
         </Section>
-        <Section title="מילוי עצמי">
-          <CandidateInvite candidateId={candidate.id} hasEmail={!!candidate.email} invite={invite} />
-        </Section>
+        {/* The invite and its sign-in codes go out by mail, so the section waits until mail works */}
+        {isSystemMailEnabled() && (
+          <Section title="מילוי עצמי">
+            <CandidateInvite candidateId={candidate.id} hasEmail={!!candidate.email} invite={invite} />
+          </Section>
+        )}
         <form action={deleteCandidateAction.bind(null, candidate.id)} className="mt-auto">
           <ConfirmSubmit
             message={`למחוק את הכרטיס של ${fullName(candidate)}? אי אפשר לבטל את הפעולה.`}

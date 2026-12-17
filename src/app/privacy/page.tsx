@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/brand/wordmark";
+import { CONTACT_EMAIL } from "@/lib/contact";
 
 export const metadata: Metadata = { title: "מדיניות פרטיות" };
 
 const UPDATED = "16 בדצמבר 2026";
-const CONTACT_EMAIL = "c0556741517@gmail.com";
 
 function Clause({ title, children }: { title: string; children: ReactNode }) {
   return (
