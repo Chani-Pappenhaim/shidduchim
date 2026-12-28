@@ -37,7 +37,7 @@ export default async function PortalPage({ params }: Props) {
     return (
       <>
         <Heading title={`שלום ${invite.firstName}`}>
-          {invite.matchmakerName} מזמין/ה אותך לעדכן את הפרטים שלך. רק את/ה ו{invite.matchmakerName} רואים אותם.
+          {invite.matchmakerName} מזמין/ה אותך לעדכן את הפרטים שלך, לצורך הצעות שידוך.
         </Heading>
         <div className="bg-lime p-6">
           <PortalCodeForm token={token} emailHint={invite.emailHint} />
