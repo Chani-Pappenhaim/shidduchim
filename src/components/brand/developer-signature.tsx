@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const DEVELOPERS = [{ name: "Chani Pappenheim", role: "Developer", email: "c0556741517@gmail.com" }];
 
-// Fixed strip at the bottom of every page: the privacy policy link and the developer credit, whose name types itself out in a loop
+// Fixed strip at the bottom of every page: the privacy policy link and the developer credit, whose name types itself out once
 export function DeveloperSignature() {
   return (
     <footer className="fixed inset-x-0 bottom-0 z-20 flex h-10 items-center justify-center gap-6 border-t border-line bg-paper/90 backdrop-blur-sm print:hidden">
@@ -17,12 +17,12 @@ export function DeveloperSignature() {
             </span>
             <span className="flex flex-col" style={{ minWidth: `${developer.name.length}ch` }}>
               <span
-                className="dev-signature-text text-muted transition-colors group-hover:text-coral"
+                className="dev-signature-text text-muted transition-colors group-hover:text-ink"
                 style={{ animationDelay: `${index * 0.85}s`, ["--sig-chars" as string]: developer.name.length }}
               >
                 {developer.name}
               </span>
-              <span className="text-[9px] tracking-wide text-muted/60">{developer.role}</span>
+              <span className="text-[10px] tracking-wide text-muted">{developer.role}</span>
             </span>
           </a>
         ))}
