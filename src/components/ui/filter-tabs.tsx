@@ -18,7 +18,7 @@ export function FilterTabs({ label, tabs, className }: { label: string; tabs: Fi
           )}
         >
           <span className="font-display text-2xl">{tab.label}</span>
-          {tab.count !== undefined && <span className={cn("text-sm", tab.selected ? "text-lime" : "text-muted")}>{tab.count}</span>}
+          {tab.count !== undefined && <span className={cn("text-sm", tab.selected ? "text-lime" : "text-ink-soft")}>{tab.count}</span>}
         </Link>
       ))}
     </nav>

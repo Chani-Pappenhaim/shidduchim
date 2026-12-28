@@ -67,6 +67,8 @@
     color-scheme: light;
     /* Keeps content scrolled into view clear of the sticky header */
     scroll-padding-top: 6rem;
+    /* ...and of the fixed strip at the bottom */
+    scroll-padding-bottom: 4rem;
   }
 
   body {
@@ -143,28 +145,20 @@
   }
 }
 
-/* Developer signature: the name types itself out, rests, then erases, with a blinking caret */
+/* Developer signature: the name types itself out once with a blinking caret, then stays */
 .dev-signature-text {
   display: inline-block;
   overflow: hidden;
   white-space: nowrap;
-  width: 0;
+  width: calc(var(--sig-chars, 20) * 1ch);
   border-left: 1px solid transparent;
   animation:
-    dev-signature-type 4s steps(20) infinite,
-    dev-signature-caret 0.7s step-end infinite;
+    dev-signature-type 1.2s steps(20) backwards,
+    dev-signature-caret 0.7s step-end 4;
 }
 
 @keyframes dev-signature-type {
-  0% {
-    width: 0;
-  }
-  22%,
-  72% {
-    width: calc(var(--sig-chars, 20) * 1ch);
-  }
-  94%,
-  100% {
+  from {
     width: 0;
   }
 }
