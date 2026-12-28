@@ -24,11 +24,11 @@ export function CandidateCard({ candidate, index = 0, href = routes.candidate(ca
   return (
     <BlockCard block={BLOCKS[index % BLOCKS.length]} index={index}>
       <article className="flex flex-1 flex-col">
-        <Link href={href} className="flex flex-1 flex-col focus-visible:outline-none">
+        <Link href={href} className="flex flex-1 flex-col">
           <CandidateAvatar candidate={candidate} photoId={candidate.files[0]?.id} className="border-b-2 border-ink" />
           <div className="flex flex-1 flex-col gap-2 p-4">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="font-display text-3xl leading-none">{fullName(candidate)}</h3>
+              <h2 className="font-display text-3xl leading-none">{fullName(candidate)}</h2>
               <StatusBadge status={candidate.status} side={candidate.side} />
             </div>
             {meta && <p className="text-sm text-muted">{meta}</p>}

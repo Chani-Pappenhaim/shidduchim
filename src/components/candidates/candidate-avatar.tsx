@@ -17,7 +17,7 @@ export function CandidateAvatar({ candidate, photoId, className }: Props) {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={routes.file(photoId)} alt="" className="h-full w-full object-cover" loading="lazy" />
       ) : (
-        <span aria-hidden className="absolute inset-0 grid place-items-center font-display text-[45cqw] leading-none text-ink/25">
+        <span aria-hidden className="absolute inset-0 grid place-items-center font-display text-[45cqw] leading-none text-ink/50">
           {initials(candidate)}
         </span>
       )}

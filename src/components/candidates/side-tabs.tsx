@@ -20,7 +20,7 @@ export function SideTabs({ active, counts }: { active: Side; counts: Record<Side
             )}
           >
             <span className="font-display text-3xl">{SIDE_LABELS[side].many}</span>
-            <span className={cn("text-sm", selected ? "text-lime" : "text-muted")}>{counts[side]}</span>
+            <span className={cn("text-sm", selected ? "text-lime" : "text-ink-soft")}>{counts[side]}</span>
           </Link>
         );
       })}

@@ -60,6 +60,9 @@ export default async function IntroductionPage({ params }: Props) {
   return (
     <article className="flex flex-col gap-12">
       <header className="flex flex-col gap-6 border-b-2 border-ink pb-8">
+        <h1 className="sr-only">
+          הצעה: {fullName(introduction.male)} ו{fullName(introduction.female)}
+        </h1>
         <Link href={routes.introductions} className="text-sm text-muted hover:text-ink">
           → כל השידוכים
         </Link>

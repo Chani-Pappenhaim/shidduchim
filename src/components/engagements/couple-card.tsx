@@ -25,9 +25,9 @@ export function CoupleCard({ engagement, index = 0 }: { engagement: EngagementIt
               <CoupleStateBadge state={state} />
               <MatchSourceBadge byMatchmaker={engagement.byMatchmaker} madeBy={engagement.madeBy} />
             </div>
-            <h3 className="font-display text-3xl leading-none">
+            <h2 className="font-display text-3xl leading-none">
               {maleName} ו{femaleName}
-            </h3>
+            </h2>
             <p className="mt-auto text-sm text-muted">
               התארסו ב-{formatDayYear(engagement.engagedAt)}
               {engagement.weddingDate && (

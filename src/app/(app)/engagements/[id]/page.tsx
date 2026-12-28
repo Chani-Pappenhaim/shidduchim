@@ -68,6 +68,9 @@ export default async function EngagementPage({ params }: Props) {
   return (
     <article className="flex flex-col gap-12">
       <header className="flex flex-col gap-6 border-b-2 border-ink pb-8">
+        <h1 className="sr-only">
+          {maleName} ו{femaleName}
+        </h1>
         <Link href={routes.engagements} className="text-sm text-muted hover:text-ink">
           → כל המאורסים והנשואים
         </Link>

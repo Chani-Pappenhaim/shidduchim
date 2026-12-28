@@ -15,7 +15,7 @@ export function ProposeButton({ candidateId, partnerId }: { candidateId: string;
       <SubmitButton size="sm" variant="accent" arrow pendingLabel="מציע…" className="w-full">
         להציע
       </SubmitButton>
-      {state.error && <p className="text-xs text-danger">{state.error}</p>}
+      {state.error && <p role="alert" className="text-xs text-danger">{state.error}</p>}
     </form>
   );
 }
