@@ -2,7 +2,7 @@
 
 import { useState, type ComponentProps } from "react";
 import { cn } from "@/lib/cn";
-import { control, FieldShell, type FieldProps } from "./field";
+import { control, describeField, FieldShell, type FieldProps } from "./field";
 
 function EyeIcon({ crossed }: { crossed: boolean }) {
   return (
@@ -19,7 +19,7 @@ export function PasswordField({ label, error, hint, className, id, name, ...prop
   const fieldId = id ?? name!;
   const [visible, setVisible] = useState(false);
   return (
-    <FieldShell label={label} error={error} hint={hint} className={className} htmlFor={fieldId}>
+    <FieldShell label={label} error={error} hint={hint} className={className} htmlFor={fieldId} required={props.required}>
       <div className="relative">
         <input
           id={fieldId}
@@ -27,7 +27,7 @@ export function PasswordField({ label, error, hint, className, id, name, ...prop
           type={visible ? "text" : "password"}
           spellCheck={false}
           autoCapitalize="off"
-          aria-invalid={!!error || undefined}
+          {...describeField(fieldId, { error, hint })}
           className={cn(control, "pl-12")}
           {...props}
         />
