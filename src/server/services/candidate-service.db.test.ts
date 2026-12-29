@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { Side } from "@/generated/prisma/enums";
-import { candidateSchema } from "@/lib/validation/candidate";
+import { candidateFiltersSchema, candidateSchema } from "@/lib/validation/candidate";
 import { db } from "@/server/db";
-import { createCandidate, getCandidate, updateCandidate } from "./candidate-service";
+import { createCandidate, getCandidate, listCandidates, updateCandidate } from "./candidate-service";
 
 const RUN = Date.now().toString(36);
 let matchmakerId: string;
@@ -36,5 +36,18 @@ describe("updating a candidate", () => {
     expect(await getCandidate(matchmakerId, id)).toMatchObject({ address: base.address, birthKind: "AGE", birthDate: estimate });
     const [stored] = await db.$queryRaw<{ address: string }[]>`SELECT "address" FROM "Candidate" WHERE "id" = ${id}`;
     expect(stored.address).not.toContain("הרצל");
+  });
+});
+
+describe("profession", () => {
+  it("is found by search and by its filter", async () => {
+    const save = (firstName: string, profession: string) =>
+      createCandidate(matchmakerId, candidateSchema.parse({ side: Side.FEMALE, firstName, lastName: `${RUN}p`, profession }));
+    await save("לאה", "גרפיקאית");
+    await save("שרה", "מורה");
+    const found = async (params: Record<string, string>) =>
+      (await listCandidates(matchmakerId, Side.FEMALE, candidateFiltersSchema.parse(params))).items.map((c) => c.firstName);
+    expect(await found({ profession: "גרפ" })).toEqual(["לאה"]);
+    expect(await found({ q: `${RUN}p מורה` })).toEqual(["שרה"]);
   });
 });

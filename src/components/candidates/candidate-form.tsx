@@ -73,6 +73,7 @@ export function CandidateForm({ side: initialSide, candidate, cancelHref }: Prop
         <TextField label="כתובת מדויקת" name="address" autoComplete="off" defaultValue={value("address")} error={errors?.address} />
         <TextField label="קהילה / חוג" name="community" defaultValue={value("community")} error={errors?.community} />
         <TextField label={SIDE_LABELS[side].studies} name="occupation" defaultValue={value("occupation")} error={errors?.occupation} />
+        {side === "FEMALE" && <TextField label="מקצוע" name="profession" defaultValue={value("profession")} error={errors?.profession} />}
         {candidate && isTaken(candidate.status) ? (
           <TextField
             label="סטטוס"

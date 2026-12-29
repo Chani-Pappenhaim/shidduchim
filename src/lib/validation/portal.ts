@@ -15,6 +15,7 @@ export const portalProfileSchema = candidateFields.pick({
   address: true,
   community: true,
   occupation: true,
+  profession: true,
   heightCm: true,
   phone: true,
   parentsInfo: true,

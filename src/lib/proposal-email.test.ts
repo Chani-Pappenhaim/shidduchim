@@ -12,6 +12,7 @@ const rachel = {
   city: "ירושלים",
   community: null,
   occupation: "סמינר הדוגמה",
+  profession: "גננת",
   heightCm: 165,
   parentsInfo: null,
   about: "שמחה ונעימה",
@@ -28,6 +29,7 @@ describe("proposalDraft", () => {
     expect(body).toContain("גיל: 23");
     expect(body).toContain("גובה: 165 ס״מ");
     expect(body).toContain("סמינר: סמינר הדוגמה");
+    expect(body).toContain("מקצוע: גננת");
     expect(body).toContain("קצת עליה: שמחה ונעימה");
     expect(body).not.toContain("קהילה");
     expect(body).not.toContain("מה היא מחפשת");

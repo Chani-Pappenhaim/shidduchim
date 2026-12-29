@@ -15,7 +15,7 @@ export type { CandidateSummary } from "./candidate-select";
 
 export const CANDIDATES_PAGE_SIZE = 24;
 
-const SEARCH_FIELDS = ["firstName", "lastName", "city", "community", "occupation"] as const;
+const SEARCH_FIELDS = ["firstName", "lastName", "city", "community", "occupation", "profession"] as const;
 
 // SQLite's LIKE already ignores case for Latin letters, and Hebrew has none
 // Every term must match at least one searchable field, so "משה כהן" finds Moshe Cohen
@@ -43,6 +43,7 @@ function filtersWhere(filters: CandidateFilters, now: Date): Prisma.CandidateWhe
     city: containsText(filters.city),
     community: containsText(filters.community),
     occupation: containsText(filters.occupation),
+    profession: containsText(filters.profession),
     ...searchWhere(filters.q),
   };
 }

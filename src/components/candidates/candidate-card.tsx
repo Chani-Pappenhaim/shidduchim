@@ -36,7 +36,7 @@ export function CandidateCard({ candidate, index = 0, href = routes.candidate(ca
             <h2 className="truncate font-display text-xl leading-none">{fullName(candidate)}</h2>
             <p className="line-clamp-2 text-xs text-muted">{meta}</p>
             <div className="mt-auto flex items-center justify-between gap-2">
-              <p className="truncate text-xs">{candidate.occupation}</p>
+              <p className="truncate text-xs">{[candidate.occupation, candidate.profession].filter(Boolean).join(" · ")}</p>
               <span className="flex shrink-0">
                 <StatusBadge status={candidate.status} side={candidate.side} />
               </span>

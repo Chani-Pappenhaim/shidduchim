@@ -103,7 +103,10 @@ model Candidate {
   address           String?
   city              String?
   community         String?
+  // Place of study: yeshiva or seminary
   occupation        String?
+  // Asked for women only
+  profession        String?
   heightCm          Int?
   phone             String?
   email             String?

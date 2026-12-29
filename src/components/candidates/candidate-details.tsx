@@ -20,6 +20,7 @@ export function CandidateDetails({ candidate }: { candidate: Candidate }) {
     ["כתובת", candidate.address],
     ["קהילה", candidate.community],
     [SIDE_LABELS[candidate.side].studies, candidate.occupation],
+    ["מקצוע", candidate.profession],
     ["טלפון", candidate.phone],
     ["מייל", candidate.email],
   ];
