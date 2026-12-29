@@ -11,6 +11,7 @@ export const candidateSummarySelect = {
   city: true,
   community: true,
   occupation: true,
+  profession: true,
   status: true,
   files: { where: { kind: "PHOTO", isPrimary: true }, select: { id: true } },
 } satisfies Prisma.CandidateSelect;

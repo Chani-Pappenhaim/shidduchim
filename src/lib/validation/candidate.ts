@@ -13,6 +13,7 @@ export const candidateFields = z.object({
   address: optionalText(200),
   community: optionalText(80),
   occupation: optionalText(120),
+  profession: optionalText(120),
   heightCm: optionalInt(120, 230),
   phone: optionalPhone,
   email: optionalEmail,
@@ -44,11 +45,12 @@ export const candidateFiltersSchema = z.object({
   city: filterText,
   community: filterText,
   occupation: filterText,
+  profession: filterText,
   notProposed: z.literal("1").optional().catch(undefined),
   page: pageNumberSchema,
 });
 
-const PANEL_FILTER_KEYS = ["status", "minAge", "maxAge", "minHeight", "maxHeight", "city", "community", "occupation", "notProposed"] as const;
+const PANEL_FILTER_KEYS = ["status", "minAge", "maxAge", "minHeight", "maxHeight", "city", "community", "occupation", "profession", "notProposed"] as const;
 
 // The filters as URL params, for paging links that keep the current search
 export function filterParams(filters: CandidateFilters): Record<string, string | number | undefined> {

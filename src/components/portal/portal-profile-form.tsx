@@ -26,6 +26,7 @@ export function PortalProfileForm({ profile }: { profile: PortalProfile }) {
         <TextField label="כתובת מדויקת" name="address" autoComplete="off" defaultValue={value("address")} error={errors?.address} />
         <TextField label="קהילה / חוג" name="community" defaultValue={value("community")} error={errors?.community} />
         <TextField label={SIDE_LABELS[profile.side].studies} name="occupation" defaultValue={value("occupation")} error={errors?.occupation} />
+        {profile.side === "FEMALE" && <TextField label="מקצוע" name="profession" defaultValue={value("profession")} error={errors?.profession} />}
         <TextField label="טלפון" name="phone" type="tel" dir="ltr" defaultValue={value("phone")} error={errors?.phone} />
         <TextAreaField label="קצת עליי" name="about" defaultValue={value("about")} error={errors?.about} className="md:col-span-2" />
         <TextAreaField label="מה אני מחפש/ת" name="lookingFor" defaultValue={value("lookingFor")} error={errors?.lookingFor} />

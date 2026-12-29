@@ -12,6 +12,7 @@ export type ProposalCandidate = {
   city: string | null;
   community: string | null;
   occupation: string | null;
+  profession: string | null;
   heightCm: number | null;
   parentsInfo: string | null;
   about: string | null;
@@ -36,6 +37,7 @@ function profileLines(candidate: ProposalCandidate, now: Date): string[] {
     ["עיר", candidate.city],
     ["קהילה", candidate.community],
     [SIDE_LABELS[candidate.side].studies, candidate.occupation],
+    ["מקצוע", candidate.profession],
     ["גובה", candidate.heightCm && `${candidate.heightCm} ס״מ`],
     ["משפחה", candidate.parentsInfo],
     [he ? "קצת עליו" : "קצת עליה", candidate.about],
