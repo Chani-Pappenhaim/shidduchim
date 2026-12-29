@@ -3,9 +3,10 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { FileKind } from "@/generated/prisma/enums";
+import { oppositeSide } from "@/lib/candidates";
 import { formValues, parseForm, type FormState } from "@/lib/form-state";
 import { routes } from "@/lib/routes";
-import { candidateSchema } from "@/lib/validation/candidate";
+import { ADD_OTHER_SIDE, candidateSchema } from "@/lib/validation/candidate";
 import { requireMatchmakerId } from "@/server/auth/session";
 import { InvalidFileError, uploadCandidateFile, validateFile } from "@/server/services/candidate-file-service";
 import { createCandidate, deleteCandidate, updateCandidate } from "@/server/services/candidate-service";
@@ -46,7 +47,7 @@ export async function saveCandidateAction(_: FormState, formData: FormData): Pro
   for (const [kind, file] of files) await uploadCandidateFile(matchmakerId, id, kind, file);
 
   revalidatePath("/candidates");
-  redirect(routes.candidate(id));
+  redirect(formData.has(ADD_OTHER_SIDE) ? routes.newCandidate(oppositeSide(parsed.data.side), id) : routes.candidate(id));
 }
 
 export async function deleteCandidateAction(candidateId: string) {

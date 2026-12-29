@@ -3,7 +3,7 @@ import { CandidateStatus, Side } from "@/generated/prisma/enums";
 import { ageFrom, birthDateRange, initials, isTaken, statusLabel } from "./candidates";
 import { coupleOf } from "./introductions";
 import { reminderTiming } from "./reminders";
-import { safeRedirectPath, withQuery } from "./routes";
+import { routes, safeRedirectPath, withQuery } from "./routes";
 
 describe("candidates", () => {
   it("computes age around the birthday", () => {
@@ -62,6 +62,13 @@ describe("withQuery", () => {
   it("drops empty params", () => {
     expect(withQuery("/engagements", { state: "married", by: undefined, page: 2 })).toBe("/engagements?state=married&page=2");
     expect(withQuery("/engagements", { by: "" })).toBe("/engagements");
+  });
+});
+
+describe("new candidate link", () => {
+  it("names the card that was just saved only when there is one", () => {
+    expect(routes.newCandidate(Side.MALE)).toBe("/candidates/new?side=male");
+    expect(routes.newCandidate(Side.FEMALE, "abc")).toBe("/candidates/new?side=female&saved=abc");
   });
 });
 

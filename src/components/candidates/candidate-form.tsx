@@ -3,10 +3,12 @@
 import { useActionState, type ReactNode } from "react";
 import { saveCandidateAction } from "@/actions/candidates";
 import type { Side } from "@/generated/prisma/enums";
-import { isTaken, MANUAL_STATUSES, SIDE_LABELS, statusLabel } from "@/lib/candidates";
+import { isTaken, MANUAL_STATUSES, oppositeSide, SIDE_LABELS, statusLabel } from "@/lib/candidates";
+import { ADD_OTHER_SIDE } from "@/lib/validation/candidate";
 import { FILE_RULES, formatBytes } from "@/lib/files";
 import { emptyFormState, fieldValue } from "@/lib/form-state";
 import { toDateInputValue } from "@/lib/format";
+import { cn } from "@/lib/cn";
 import { LinkButton } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
@@ -19,10 +21,11 @@ type Props = {
   cancelHref: string;
 };
 
-function Fieldset({ legend, children }: { legend: string; children: ReactNode }) {
+// Group of fields on a dense grid, so the whole form fits on about one screen
+function Fieldset({ legend, className, children }: { legend: string; className: string; children: ReactNode }) {
   return (
-    <fieldset className="grid gap-5 border-t-2 border-ink pt-6 md:grid-cols-2">
-      <legend className="float-right mb-2 w-full font-display text-4xl md:col-span-2">{legend}</legend>
+    <fieldset className={cn("grid gap-x-4 gap-y-3", className)}>
+      <legend className="mb-1 font-display text-2xl">{legend}</legend>
       {children}
     </fieldset>
   );
@@ -40,12 +43,12 @@ export function CandidateForm({ side, candidate, cancelHref }: Props) {
   };
 
   return (
-    <form action={action} className="flex flex-col gap-10">
+    <form action={action} className="flex flex-col gap-5">
       <input type="hidden" name="side" value={side} />
       {candidate && <input type="hidden" name="candidateId" value={candidate.id} />}
       <FormMessage message={state.error} />
 
-      <Fieldset legend="פרטים אישיים">
+      <Fieldset legend="פרטים" className="grid-cols-2 lg:grid-cols-4">
         <TextField label="שם פרטי" name="firstName" required defaultValue={value("firstName")} error={errors?.firstName} />
         <TextField label="שם משפחה" name="lastName" required defaultValue={value("lastName")} error={errors?.lastName} />
         <TextField
@@ -76,30 +79,13 @@ export function CandidateForm({ side, candidate, cancelHref }: Props) {
             ))}
           </SelectField>
         )}
-      </Fieldset>
-
-      <Fieldset legend="יצירת קשר">
         <TextField label="טלפון" name="phone" type="tel" dir="ltr" defaultValue={value("phone")} error={errors?.phone} />
         <TextField label="מייל" name="email" type="email" dir="ltr" defaultValue={value("email")} error={errors?.email} />
-      </Fieldset>
-
-      <Fieldset legend="רקע">
-        <TextAreaField
-          label={`על ה${SIDE_LABELS[side].one}`}
-          name="about"
-          defaultValue={value("about")}
-          error={errors?.about}
-          className="md:col-span-2"
-        />
-        <TextAreaField label="מה מחפשים" name="lookingFor" defaultValue={value("lookingFor")} error={errors?.lookingFor} />
-        <TextAreaField label="פרטי משפחה" name="parentsInfo" defaultValue={value("parentsInfo")} error={errors?.parentsInfo} />
-      </Fieldset>
-
-      <Fieldset legend="קבצים">
         <TextField
           label="תמונה לרזומה"
           name="photo"
           type="file"
+          className="col-span-2 lg:col-span-1"
           accept={FILE_RULES.PHOTO.mimeTypes.join(",")}
           hint={fileHint("PHOTO")}
           error={errors?.photo}
@@ -108,17 +94,35 @@ export function CandidateForm({ side, candidate, cancelHref }: Props) {
           label="קובץ רזומה"
           name="resume"
           type="file"
+          className="col-span-2 lg:col-span-1"
           accept={FILE_RULES.RESUME.mimeTypes.join(",")}
           hint={fileHint("RESUME")}
           error={errors?.resume}
         />
       </Fieldset>
 
-      <div className="flex flex-wrap gap-3 border-t-2 border-ink pt-6">
-        <SubmitButton size="lg" arrow>
+      <Fieldset legend="רקע" className="md:grid-cols-3">
+        <TextAreaField
+          label={`על ה${SIDE_LABELS[side].one}`}
+          name="about"
+          defaultValue={value("about")}
+          rows={3}
+          error={errors?.about}
+        />
+        <TextAreaField label="מה מחפשים" name="lookingFor" rows={3} defaultValue={value("lookingFor")} error={errors?.lookingFor} />
+        <TextAreaField label="פרטי משפחה" name="parentsInfo" rows={3} defaultValue={value("parentsInfo")} error={errors?.parentsInfo} />
+      </Fieldset>
+
+      <div className="flex flex-wrap gap-3 border-t-2 border-ink pt-4">
+        <SubmitButton arrow>
           {candidate ? "שמירת שינויים" : "יצירת כרטיס"}
         </SubmitButton>
-        <LinkButton href={cancelHref} variant="secondary" size="lg">
+        {!candidate && (
+          <SubmitButton name={ADD_OTHER_SIDE} value="1" variant="accent">
+            שמירה והוספת {SIDE_LABELS[oppositeSide(side)].one}
+          </SubmitButton>
+        )}
+        <LinkButton href={cancelHref} variant="secondary">
           ביטול
         </LinkButton>
       </div>
