@@ -6,6 +6,7 @@ import { deleteCandidateAction } from "@/actions/candidates";
 import { CandidateAvatar } from "@/components/candidates/candidate-avatar";
 import { CandidateDetails } from "@/components/candidates/candidate-details";
 import { CandidateFiles } from "@/components/candidates/candidate-files";
+import { CandidatePhotos } from "@/components/candidates/candidate-photos";
 import { CandidateInvite } from "@/components/candidates/candidate-invite";
 import { CandidateNotes } from "@/components/candidates/candidate-notes";
 import { CandidateEngagement } from "@/components/engagements/candidate-engagement";
@@ -58,7 +59,8 @@ export default async function CandidatePage({ params }: Props) {
     engagementOf(candidate.matchmakerId, candidate.id),
     getInviteStatus(candidate.matchmakerId, candidate.id),
   ]);
-  const photo = candidate.files.find((f) => f.kind === "PHOTO");
+  const photos = candidate.files.filter((f) => f.kind === "PHOTO");
+  const otherFiles = candidate.files.filter((f) => f.kind !== "PHOTO");
   const labels = SIDE_LABELS[candidate.side];
 
   return (
@@ -70,7 +72,7 @@ export default async function CandidatePage({ params }: Props) {
         </Link>
         <div className="relative">
           <div aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 bg-lime" />
-          <CandidateAvatar candidate={candidate} photoId={photo?.id} className="relative border-2 border-ink" />
+          <CandidateAvatar candidate={candidate} photoId={photos[0]?.id} className="relative border-2 border-ink" />
         </div>
         <div className="flex flex-col gap-2">
           {!engagement && (
@@ -83,8 +85,13 @@ export default async function CandidatePage({ params }: Props) {
           </LinkButton>
           <CandidateEngagement candidateId={candidate.id} side={candidate.side} engagement={engagement} />
         </div>
+        {photos.length > 0 && (
+          <Section title="תמונות">
+            <CandidatePhotos candidateId={candidate.id} photos={photos} />
+          </Section>
+        )}
         <Section title="קבצים">
-          <CandidateFiles candidateId={candidate.id} files={candidate.files} />
+          <CandidateFiles candidateId={candidate.id} files={otherFiles} />
         </Section>
         {/* The invite and its sign-in codes go out by mail, so the section waits until mail works */}
         {isSystemMailEnabled() && (
