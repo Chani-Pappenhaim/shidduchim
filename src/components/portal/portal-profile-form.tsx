@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { savePortalProfileAction } from "@/actions/portal";
 import { SIDE_LABELS } from "@/lib/candidates";
 import { emptyFormState, fieldValue } from "@/lib/form-state";
-import { toDateInputValue } from "@/lib/format";
+import { BirthFields } from "@/components/candidates/birth-fields";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
@@ -20,15 +20,10 @@ export function PortalProfileForm({ profile }: { profile: PortalProfile }) {
   return (
     <form action={action} className="flex flex-col gap-8">
       <div className="grid gap-5 md:grid-cols-2">
-        <TextField
-          label="תאריך לידה"
-          name="birthDate"
-          type="date"
-          defaultValue={state.values?.birthDate ?? toDateInputValue(profile.birthDate)}
-          error={errors?.birthDate}
-        />
+        <BirthFields state={state} saved={profile} />
         <TextField label="גובה (ס״מ)" name="heightCm" type="number" inputMode="numeric" defaultValue={value("heightCm")} error={errors?.heightCm} />
         <TextField label="עיר" name="city" defaultValue={value("city")} error={errors?.city} />
+        <TextField label="כתובת מדויקת" name="address" autoComplete="off" defaultValue={value("address")} error={errors?.address} />
         <TextField label="קהילה / חוג" name="community" defaultValue={value("community")} error={errors?.community} />
         <TextField label={SIDE_LABELS[profile.side].studies} name="occupation" defaultValue={value("occupation")} error={errors?.occupation} />
         <TextField label="טלפון" name="phone" type="tel" dir="ltr" defaultValue={value("phone")} error={errors?.phone} />

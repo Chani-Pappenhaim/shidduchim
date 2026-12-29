@@ -1,14 +1,23 @@
 import type { Candidate } from "@/generated/prisma/client";
+import { BirthKind } from "@/generated/prisma/enums";
 import { ageLabel, SIDE_LABELS } from "@/lib/candidates";
-import { formatDate } from "@/lib/format";
+import { formatDayYear, formatHebrewDay } from "@/lib/format";
+
+// Both calendars, the one it was given in first; an age alone has no date to show
+function birthDateLabel({ birthDate, birthKind }: Candidate): string | null {
+  if (!birthDate || birthKind === BirthKind.AGE) return null;
+  const labels = [formatDayYear(birthDate), formatHebrewDay(birthDate)];
+  return (birthKind === BirthKind.HEBREW ? labels.reverse() : labels).join(" · ");
+}
 
 // Key facts of a candidate as a compact definition list, skipping empty values
 export function CandidateDetails({ candidate }: { candidate: Candidate }) {
   const rows: [string, string | null][] = [
-    ["גיל", ageLabel(candidate)],
-    ["תאריך לידה", candidate.birthDate && formatDate(candidate.birthDate)],
+    [candidate.birthKind === BirthKind.AGE ? "גיל (משוער)" : "גיל", ageLabel(candidate)],
+    ["תאריך לידה", birthDateLabel(candidate)],
     ["גובה", candidate.heightCm ? `${candidate.heightCm} ס״מ` : null],
     ["עיר", candidate.city],
+    ["כתובת", candidate.address],
     ["קהילה", candidate.community],
     [SIDE_LABELS[candidate.side].studies, candidate.occupation],
     ["טלפון", candidate.phone],

@@ -56,7 +56,8 @@ export function SelectField({ label, error, hint, className, id, name, children,
   const fieldId = id ?? name!;
   return (
     <FieldShell label={label} error={error} hint={hint} className={className} htmlFor={fieldId} required={props.required}>
-      <select id={fieldId} name={name} {...describeField(fieldId, { error, hint })} className={control} {...props}>
+      {/* Remounted when the submitted value changes, so a rejected form keeps the choice */}
+      <select key={String(props.defaultValue)} id={fieldId} name={name} {...describeField(fieldId, { error, hint })} className={control} {...props}>
         {children}
       </select>
     </FieldShell>

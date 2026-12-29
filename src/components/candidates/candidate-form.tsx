@@ -6,12 +6,12 @@ import type { Side } from "@/generated/prisma/enums";
 import { isTaken, MANUAL_STATUSES, SIDE_LABELS, statusLabel } from "@/lib/candidates";
 import { FILE_RULES, formatBytes } from "@/lib/files";
 import { emptyFormState, fieldValue } from "@/lib/form-state";
-import { toDateInputValue } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { LinkButton } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { BirthFields } from "./birth-fields";
 import { SidePicker } from "./side-picker";
 import type { EditableCandidate } from "@/server/services/candidate-service";
 
@@ -59,15 +59,10 @@ export function CandidateForm({ side: initialSide, candidate, cancelHref }: Prop
       <Fieldset legend="פרטים" className="grid-cols-2 lg:grid-cols-4">
         <TextField label="שם פרטי" name="firstName" required defaultValue={value("firstName")} error={errors?.firstName} />
         <TextField label="שם משפחה" name="lastName" required defaultValue={value("lastName")} error={errors?.lastName} />
-        <TextField
-          label="תאריך לידה"
-          name="birthDate"
-          type="date"
-          defaultValue={state.values?.birthDate ?? toDateInputValue(candidate?.birthDate)}
-          error={errors?.birthDate}
-        />
+        <BirthFields state={state} saved={candidate} />
         <TextField label="גובה (ס״מ)" name="heightCm" type="number" inputMode="numeric" defaultValue={value("heightCm")} error={errors?.heightCm} />
         <TextField label="עיר" name="city" defaultValue={value("city")} error={errors?.city} />
+        <TextField label="כתובת מדויקת" name="address" autoComplete="off" defaultValue={value("address")} error={errors?.address} />
         <TextField label="קהילה / חוג" name="community" defaultValue={value("community")} error={errors?.community} />
         <TextField label={SIDE_LABELS[side].studies} name="occupation" defaultValue={value("occupation")} error={errors?.occupation} />
         {candidate && isTaken(candidate.status) ? (

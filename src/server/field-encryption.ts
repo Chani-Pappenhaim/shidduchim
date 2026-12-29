@@ -4,7 +4,7 @@ import { decryptField, encryptField, isEncryptedField } from "./crypto";
 
 // Candidate details and private notes kept encrypted in the database; none of them is searched or filtered on
 export const ENCRYPTED_FIELDS: Readonly<Record<string, readonly string[]>> = {
-  Candidate: ["phone", "email", "parentsInfo", "about", "lookingFor"],
+  Candidate: ["address", "phone", "email", "parentsInfo", "about", "lookingFor"],
   PrivateNote: ["body"],
 };
 
