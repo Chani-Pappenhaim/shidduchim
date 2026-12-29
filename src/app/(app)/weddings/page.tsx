@@ -28,13 +28,13 @@ export default async function WeddingsPage({ searchParams }: { searchParams: Pro
       />
       <FilterTabs
         label="אילו חתונות"
-        className="mb-8"
+        className="mb-5"
         tabs={[
           { key: "mine", label: "★ ששידכתי", href: routes.weddings, selected: onlyMine },
           { key: "all", label: "כל המאגר", href: `${routes.weddings}?by=all`, selected: !onlyMine },
         ]}
       />
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-8">
         {months.length === 0 && (
           <EmptyState title="אין חתונות קרובות">מכניסים תאריך חתונה בכרטיס של הזוג במסך ״מאורסים/נשואים״</EmptyState>
         )}
@@ -49,7 +49,7 @@ export default async function WeddingsPage({ searchParams }: { searchParams: Pro
         ))}
         {undated.length > 0 && (
           <Section title="עוד בלי תאריך">
-            <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-x-5 gap-y-7 sm:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]">
               {undated.map((engagement, index) => (
                 <CoupleCard key={engagement.id} engagement={engagement} index={index} />
               ))}

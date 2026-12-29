@@ -39,14 +39,14 @@ function Partner({ candidate, name, block }: { candidate: EngagementDetails["mal
     return (
       <div className="flex flex-col gap-3">
         {avatar}
-        <p className="font-display text-4xl leading-none">{name}</p>
+        <p className="font-display text-3xl leading-none">{name}</p>
       </div>
     );
   }
   return (
     <Link href={routes.candidate(candidate.id)} className="group flex flex-col gap-3">
       {avatar}
-      <p className="font-display text-4xl leading-none group-hover:underline">{name}</p>
+      <p className="font-display text-3xl leading-none group-hover:underline">{name}</p>
     </Link>
   );
 }
@@ -66,8 +66,8 @@ export default async function EngagementPage({ params }: Props) {
   const { weddingDate } = engagement;
 
   return (
-    <article className="flex flex-col gap-12">
-      <header className="flex flex-col gap-6 border-b-2 border-ink pb-8">
+    <article className="flex flex-col gap-8">
+      <header className="flex flex-col gap-4 border-b-2 border-ink pb-5">
         <h1 className="sr-only">
           {maleName} ו{femaleName}
         </h1>
@@ -79,24 +79,24 @@ export default async function EngagementPage({ params }: Props) {
           <MatchSourceBadge byMatchmaker={engagement.byMatchmaker} madeBy={engagement.madeBy} />
           <span className="text-sm text-muted">התארסו ב-{formatDayYear(engagement.engagedAt)}</span>
         </div>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 md:max-w-2xl md:gap-8">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 max-w-md md:gap-6">
           <Partner candidate={engagement.male} name={maleName} block="bg-teal" />
-          <span aria-hidden className="font-display text-7xl text-coral">
+          <span aria-hidden className="font-display text-5xl text-coral">
             ♥
           </span>
           <Partner candidate={engagement.female} name={femaleName} block="bg-coral" />
         </div>
       </header>
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_360px]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
         <Section title="פרטים">
           <EngagementForm engagement={engagement} partnerLabel={withOutsider ? PARTNER_NAME_LABELS[withOutsider] : undefined} />
         </Section>
-        <aside className="flex flex-col gap-8">
+        <aside className="flex flex-col gap-6">
           <Section title="החתונה">
             {weddingDate ? (
               <div className="flex flex-col gap-2 bg-lime p-5">
-                <p className="font-display text-4xl leading-none">{formatFullDay(weddingDate)}</p>
+                <p className="font-display text-3xl leading-none">{formatFullDay(weddingDate)}</p>
                 <p>{formatHebrewDay(weddingDate)}</p>
                 {engagement.weddingVenue && <p>{engagement.weddingVenue}</p>}
                 <p className="font-medium">{state === "married" ? "מזל טוב, הם כבר נשואים" : weddingCountdown(daysUntil(weddingDate))}</p>

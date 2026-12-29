@@ -62,7 +62,7 @@ export default async function CandidatePage({ params }: Props) {
   const labels = SIDE_LABELS[candidate.side];
 
   return (
-    <article className="grid gap-10 md:grid-cols-[300px_1fr] lg:gap-16">
+    <article className="grid gap-8 md:grid-cols-[220px_1fr] lg:gap-10">
       <ScrollToTop />
       <aside className="flex flex-col gap-6">
         <Link href={routes.candidates(candidate.side)} className="text-sm text-muted hover:text-ink">
@@ -104,13 +104,13 @@ export default async function CandidatePage({ params }: Props) {
         </form>
       </aside>
 
-      <div className="flex min-w-0 flex-col gap-10">
-        <header className="border-b-2 border-ink pb-5">
-          <div className="mb-3 flex items-center gap-2">
+      <div className="flex min-w-0 flex-col gap-8">
+        <header className="border-b-2 border-ink pb-3">
+          <div className="mb-2 flex items-center gap-2">
             <StatusBadge status={candidate.status} side={candidate.side} />
             <span className="text-sm text-muted">{labels.one}</span>
           </div>
-          <h1 className="font-display text-7xl leading-none md:text-8xl">{fullName(candidate)}</h1>
+          <h1 className="font-display text-5xl leading-none md:text-6xl">{fullName(candidate)}</h1>
         </header>
 
         <CandidateDetails candidate={candidate} />

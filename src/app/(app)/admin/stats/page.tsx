@@ -12,8 +12,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function Stat({ label, value, note }: { label: string; value: number; note?: string }) {
   return (
-    <div className="border-2 border-ink bg-paper p-5">
-      <p className="font-display text-6xl leading-none">{value.toLocaleString("he-IL")}</p>
+    <div className="border-2 border-ink bg-paper p-4">
+      <p className="text-3xl font-bold leading-none">{value.toLocaleString("he-IL")}</p>
       <p className="mt-2 font-medium">{label}</p>
       {note && <p className="mt-1 text-sm text-muted">{note}</p>}
     </div>
@@ -30,7 +30,7 @@ export default async function AdminStatsPage() {
     <>
       <PageHeader title="נתוני שימוש" subtitle="מספרים כלליים בלבד, בלי שמות ובלי פרטים של אף שדכן" />
       <AdminTabs current="stats" />
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-8">
         <Section title="שדכנים">
           <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
             <Stat label="חשבונות פתוחים" value={stats.matchmakers.total} />

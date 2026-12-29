@@ -47,7 +47,7 @@ function Partner({ candidate, block }: { candidate: IntroductionDetails["male"];
         <CandidateAvatar candidate={candidate} photoId={candidate.files[0]?.id} className="relative border-2 border-ink" />
       </div>
       <div>
-        <p className="font-display text-4xl leading-none group-hover:underline">{fullName(candidate)}</p>
+        <p className="font-display text-3xl leading-none group-hover:underline">{fullName(candidate)}</p>
         <p className="text-sm text-muted">{[ageLabel(candidate), candidate.city, candidate.community].filter(Boolean).join(" · ")}</p>
       </div>
     </Link>
@@ -59,8 +59,8 @@ export default async function IntroductionPage({ params }: Props) {
   const reminders = await listOpenReminders(await requireMatchmakerId(), { introductionId: introduction.id });
 
   return (
-    <article className="flex flex-col gap-12">
-      <header className="flex flex-col gap-6 border-b-2 border-ink pb-8">
+    <article className="flex flex-col gap-8">
+      <header className="flex flex-col gap-4 border-b-2 border-ink pb-5">
         <h1 className="sr-only">
           הצעה: {fullName(introduction.male)} ו{fullName(introduction.female)}
         </h1>
@@ -74,9 +74,9 @@ export default async function IntroductionPage({ params }: Props) {
             {introduction.proposedBy && ` · הציע/ה: ${introduction.proposedBy}`}
           </span>
         </div>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 md:max-w-2xl md:gap-8">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 max-w-md md:gap-6">
           <Partner candidate={introduction.male} block="bg-teal" />
-          <span aria-hidden className="font-display text-7xl text-coral">
+          <span aria-hidden className="font-display text-5xl text-coral">
             +
           </span>
           <Partner candidate={introduction.female} block="bg-coral" />
@@ -101,8 +101,8 @@ export default async function IntroductionPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_320px]">
-        <div className="flex min-w-0 flex-col gap-12">
+      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+        <div className="flex min-w-0 flex-col gap-8">
           <Section title="פגישות">
             <Meetings introductionId={introduction.id} meetings={introduction.meetings} />
           </Section>
@@ -110,7 +110,7 @@ export default async function IntroductionPage({ params }: Props) {
             <IntroductionDetailsForm introductionId={introduction.id} proposedBy={introduction.proposedBy} note={introduction.note} />
           </Section>
         </div>
-        <aside className="flex flex-col gap-8">
+        <aside className="flex flex-col gap-6">
           <Section title="תזכורות">
             <div className="flex flex-col gap-4">
               {reminders.length > 0 && <ReminderList reminders={reminders} showSubject={false} />}

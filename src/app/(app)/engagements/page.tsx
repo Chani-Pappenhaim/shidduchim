@@ -32,7 +32,7 @@ export default async function EngagementsPage({ searchParams }: { searchParams: 
           </LinkButton>
         }
       />
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-4">
         <FilterTabs
           label="מצב"
           tabs={[
@@ -54,7 +54,7 @@ export default async function EngagementsPage({ searchParams }: { searchParams: 
           {counts.everyone === 0 && "כשהצעה מגיעה ל״אירוסין״ - הזוג יופיע כאן. אפשר גם לסמן אירוסין מתוך כרטיס של מועמד."}
         </EmptyState>
       ) : (
-        <div className="reveal grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="reveal grid gap-x-5 gap-y-7 sm:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]">
           {items.map((engagement, index) => (
             <CoupleCard key={engagement.id} engagement={engagement} index={index} />
           ))}

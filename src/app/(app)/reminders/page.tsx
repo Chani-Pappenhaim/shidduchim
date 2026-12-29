@@ -23,7 +23,7 @@ export default async function RemindersPage() {
   return (
     <>
       <PageHeader title="תזכורות" subtitle={open.length > 0 ? `${open.length} פתוחות` : "אין משימות פתוחות"} />
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-8">
         <ReminderForm />
         {open.length === 0 && <EmptyState title="הכל מטופל">תזכורת חדשה אפשר להוסיף כאן או מכרטיס של מועמד או הצעה</EmptyState>}
         {GROUPS.map(({ timing, title }) => {
