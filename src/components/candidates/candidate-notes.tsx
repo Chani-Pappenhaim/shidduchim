@@ -41,7 +41,14 @@ export function CandidateNotes({ candidateId, notes }: { candidateId: string; no
                 <form action={deleteNoteAction}>
                   <input type="hidden" name="candidateId" value={candidateId} />
                   <input type="hidden" name="noteId" value={note.id} />
-                  <ConfirmSubmit message="למחוק את ההערה?" variant="ghost" size="sm" pendingLabel="מוחק…" className="text-xs text-muted">
+                  <ConfirmSubmit
+                    message="למחוק את ההערה?"
+                    variant="ghost"
+                    size="sm"
+                    pendingLabel="מוחק…"
+                    aria-label={`מחיקה: הערה מ-${formatDateTime(note.createdAt)}`}
+                    className="text-xs text-muted"
+                  >
                     מחיקה
                   </ConfirmSubmit>
                 </form>

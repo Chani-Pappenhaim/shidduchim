@@ -20,7 +20,7 @@ export function Meetings({ introductionId, meetings }: { introductionId: string;
         <ol className="flex flex-col gap-3">
           {meetings.map((meeting, index) => (
             <li key={meeting.id} className="flex gap-4 border-2 border-ink p-4">
-              <span className="font-display text-5xl leading-none text-coral">{meetings.length - index}</span>
+              <span className="font-display text-5xl leading-none">{meetings.length - index}</span>
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <p className="font-medium">
                   {formatDate(meeting.date)}
@@ -31,7 +31,14 @@ export function Meetings({ introductionId, meetings }: { introductionId: string;
               <form action={deleteMeetingAction}>
                 <input type="hidden" name="introductionId" value={introductionId} />
                 <input type="hidden" name="meetingId" value={meeting.id} />
-                <ConfirmSubmit message="למחוק את הפגישה?" variant="ghost" size="sm" pendingLabel="מוחק…" className="text-xs text-muted">
+                <ConfirmSubmit
+                  message="למחוק את הפגישה?"
+                  variant="ghost"
+                  size="sm"
+                  pendingLabel="מוחק…"
+                  aria-label={`מחיקה: פגישה מ-${formatDate(meeting.date)}`}
+                  className="text-xs text-muted"
+                >
                   מחיקה
                 </ConfirmSubmit>
               </form>

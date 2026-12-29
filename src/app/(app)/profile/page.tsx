@@ -6,7 +6,7 @@ import { ProfileForm } from "@/components/profile/profile-form";
 import { PageHeader } from "@/components/ui/page-header";
 import { Section } from "@/components/ui/section";
 import { requireMatchmakerId } from "@/server/auth/session";
-import { isGoogleConfigured } from "@/server/mail/google";
+import { isGoogleConfigured, isProposalMailEnabled } from "@/server/mail/google";
 import { getMatchmakerProfile } from "@/server/services/matchmaker-service";
 
 export const metadata: Metadata = { title: "הפרופיל שלי" };
@@ -19,14 +19,16 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
       <PageHeader title="הפרופיל שלי" subtitle={profile.email} />
       <div className="flex flex-col gap-12">
         <Section title="פרטים אישיים">
-          <ProfileForm profile={profile} />
+          <ProfileForm profile={profile} showEmailSignature={isProposalMailEnabled()} />
         </Section>
         <Section title="סיסמה">
           <ChangePasswordForm />
         </Section>
-        <Section title="שליחת מיילים">
-          <MailConnectionPanel connectedEmail={profile.mailConnection?.email ?? null} available={isGoogleConfigured()} result={mail} />
-        </Section>
+        {isProposalMailEnabled() && (
+          <Section title="שליחת מיילים">
+            <MailConnectionPanel connectedEmail={profile.mailConnection?.email ?? null} available={isGoogleConfigured()} result={mail} />
+          </Section>
+        )}
         <Section title="מחיקת החשבון">
           <DeleteAccountForm />
         </Section>

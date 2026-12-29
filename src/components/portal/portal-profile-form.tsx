@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { savePortalProfileAction } from "@/actions/portal";
 import { emptyFormState, fieldValue } from "@/lib/form-state";
@@ -41,6 +42,13 @@ export function PortalProfileForm({ profile }: { profile: PortalProfile }) {
           שמירה
         </SubmitButton>
       </div>
+      {/* Opens in a new tab so unsaved details stay in the form */}
+      <p className="text-sm text-muted">
+        איך נשמר המידע ואיך אפשר להסיר אותו:{" "}
+        <Link href="/privacy" target="_blank" className="underline underline-offset-4 hover:text-ink">
+          מדיניות הפרטיות (נפתח בלשונית חדשה)
+        </Link>
+      </p>
     </form>
   );
 }

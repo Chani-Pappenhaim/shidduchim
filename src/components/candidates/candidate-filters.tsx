@@ -4,7 +4,7 @@ import { CANDIDATE_STATUSES, SIDE_LABELS, statusLabel } from "@/lib/candidates";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { ADVANCED_FILTER_KEYS, type CandidateFilters as Filters, hasFilters } from "@/lib/validation/candidate";
 
-const control = "h-11 border-2 border-ink bg-paper px-3 focus:outline-none focus:shadow-[4px_4px_0_0_var(--color-lime)]";
+const control = "h-11 border-2 border-ink bg-paper px-3 focus:shadow-[4px_4px_0_0_var(--color-lime)]";
 
 type Props = {
   side: Side;
@@ -71,7 +71,7 @@ export function CandidateFilters({ side, filters, clearHref, canHideProposed = f
 
       <details open={advancedOpen} className="group border-2 border-ink bg-mist">
         <summary className="cursor-pointer select-none px-4 py-3 font-medium marker:content-none">
-          <span className="inline-block transition-transform group-open:rotate-90">◂</span> סינון מתקדם: גיל, גובה, עיר, עיסוק
+          <span aria-hidden className="inline-block transition-transform group-open:rotate-90">◂</span> סינון מתקדם: גיל, גובה, עיר, עיסוק
         </summary>
         <div className="grid gap-4 border-t-2 border-ink p-4 sm:grid-cols-2 lg:grid-cols-4">
           <Range label="גיל" name="Age" filters={filters} min={16} max={99} />

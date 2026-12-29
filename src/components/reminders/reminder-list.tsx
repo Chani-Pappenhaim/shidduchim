@@ -25,7 +25,7 @@ function ReminderRow({ reminder, showSubject }: { reminder: ReminderItem; showSu
         <input type="hidden" name="done" value={String(!done)} />
         <button
           type="submit"
-          aria-label={done ? "החזרה לרשימה" : "סימון כבוצע"}
+          aria-label={`${done ? "החזרה לרשימה" : "סימון כבוצע"}: ${reminder.title}`}
           // A finger-sized tap area around the small box
           className="group -m-2 grid size-11 place-items-center"
         >
@@ -52,7 +52,14 @@ function ReminderRow({ reminder, showSubject }: { reminder: ReminderItem; showSu
       </div>
       <form action={deleteReminderAction}>
         <input type="hidden" name="reminderId" value={reminder.id} />
-        <ConfirmSubmit message="למחוק את התזכורת?" variant="ghost" size="sm" pendingLabel="מוחק…" className="min-h-11 px-2 text-xs text-muted">
+        <ConfirmSubmit
+          message="למחוק את התזכורת?"
+          variant="ghost"
+          size="sm"
+          pendingLabel="מוחק…"
+          aria-label={`מחיקה: ${reminder.title}`}
+          className="min-h-11 px-2 text-xs text-muted"
+        >
           מחיקה
         </ConfirmSubmit>
       </form>

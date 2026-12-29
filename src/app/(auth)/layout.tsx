@@ -13,8 +13,8 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <aside className="relative hidden flex-col justify-between overflow-hidden bg-lime p-14 md:flex">
         <p className="text-sm font-medium">לוח העבודה של השדכן</p>
         <Typewriter phrases={PHRASES} className="font-display text-8xl leading-[0.9]" />
-        <div aria-hidden className="absolute -bottom-24 -left-24 size-72 rounded-full bg-ink" />
-        <div aria-hidden className="absolute -bottom-10 left-36 size-40 rounded-full border-[3px] border-ink" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-24 size-72 rounded-full bg-ink" />
+        <div aria-hidden className="pointer-events-none absolute -bottom-10 left-36 size-40 rounded-full border-[3px] border-ink" />
       </aside>
     </div>
   );

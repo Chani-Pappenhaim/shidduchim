@@ -14,7 +14,7 @@ export default async function EditCandidatePage({ params }: { params: Promise<{ 
   if (!candidate) notFound();
   return (
     <>
-      <PageHeader title={`עריכה: ${fullName(candidate)}`} />
+      <PageHeader compact title={`עריכה: ${fullName(candidate)}`} />
       <CandidateForm side={candidate.side} candidate={candidate} cancelHref={routes.candidate(candidate.id)} />
     </>
   );
