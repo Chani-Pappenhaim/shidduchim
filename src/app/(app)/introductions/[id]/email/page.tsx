@@ -8,6 +8,7 @@ import { PROPOSAL_RECIPIENTS, type ProposalRecipient } from "@/lib/proposal-emai
 import { routes } from "@/lib/routes";
 import { proposalRecipientSchema } from "@/lib/validation/proposal-email";
 import { requireMatchmakerId } from "@/server/auth/session";
+import { isProposalMailEnabled } from "@/server/mail/google";
 import { NotFoundError } from "@/server/services/ownership";
 import { getProposalEmail, type ProposalEmail } from "@/server/services/proposal-email-service";
 
@@ -25,6 +26,7 @@ async function load(matchmakerId: string, introductionId: string, recipient: Pro
 }
 
 export default async function ProposalEmailPage({ params, searchParams }: Props) {
+  if (!isProposalMailEnabled()) notFound();
   const [{ id }, { to }] = await Promise.all([params, searchParams]);
   const recipient = proposalRecipientSchema.parse(to);
   const matchmakerId = await requireMatchmakerId();

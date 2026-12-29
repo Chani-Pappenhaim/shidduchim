@@ -19,6 +19,7 @@ import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import { requireMatchmakerId } from "@/server/auth/session";
+import { isProposalMailEnabled } from "@/server/mail/google";
 import { getIntroduction, type IntroductionDetails } from "@/server/services/introduction-service";
 import { listOpenReminders } from "@/server/services/reminder-service";
 
@@ -87,12 +88,16 @@ export default async function IntroductionPage({ params }: Props) {
               {introduction.engagement.weddingDate ? "לפרטי החתונה" : "להוספת תאריך חתונה"}
             </LinkButton>
           )}
-          <LinkButton href={routes.proposalEmail(introduction.id, "male")} variant="secondary" size="sm">
-            ✉ מייל ל{introduction.male.firstName}
-          </LinkButton>
-          <LinkButton href={routes.proposalEmail(introduction.id, "female")} variant="secondary" size="sm">
-            ✉ מייל ל{introduction.female.firstName}
-          </LinkButton>
+          {isProposalMailEnabled() && (
+            <>
+              <LinkButton href={routes.proposalEmail(introduction.id, "male")} variant="secondary" size="sm">
+                ✉ מייל ל{introduction.male.firstName}
+              </LinkButton>
+              <LinkButton href={routes.proposalEmail(introduction.id, "female")} variant="secondary" size="sm">
+                ✉ מייל ל{introduction.female.firstName}
+              </LinkButton>
+            </>
+          )}
         </div>
       </header>
 
