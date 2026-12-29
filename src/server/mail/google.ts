@@ -17,6 +17,11 @@ export function isGoogleConfigured(): boolean {
   return !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET;
 }
 
+// Whether proposals can be mailed; on the live site its screens stay hidden until Gmail sending is set up
+export function isProposalMailEnabled(): boolean {
+  return isGoogleConfigured() || process.env.NODE_ENV !== "production";
+}
+
 function redirectUri(): string {
   return new URL("/api/oauth/google/callback", env.APP_URL).toString();
 }

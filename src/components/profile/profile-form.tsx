@@ -9,7 +9,8 @@ import { SubmitButton } from "@/components/ui/submit-button";
 
 type Profile = { name: string; phone: string | null; city: string | null; about: string | null; emailSignature: string | null };
 
-export function ProfileForm({ profile }: { profile: Profile }) {
+// Without the signature field, a signature saved earlier is left as it is
+export function ProfileForm({ profile, showEmailSignature }: { profile: Profile; showEmailSignature: boolean }) {
   const [state, action] = useActionState(updateProfileAction, emptyFormState);
   const errors = state.fieldErrors;
   return (
@@ -23,14 +24,16 @@ export function ProfileForm({ profile }: { profile: Profile }) {
       <TextField label="עיר" name="city" defaultValue={fieldValue(state, "city", profile.city)} error={errors?.city} />
       <div className="hidden md:block" />
       <TextAreaField label="קצת עליי" name="about" defaultValue={fieldValue(state, "about", profile.about)} error={errors?.about} />
-      <TextAreaField
-        label="חתימה למיילים"
-        name="emailSignature"
-        defaultValue={fieldValue(state, "emailSignature", profile.emailSignature)}
-        hint="תתווסף בסוף כל הצעה שנשלחת מהמערכת"
-        error={errors?.emailSignature}
-      />
-      <div>
+      {showEmailSignature && (
+        <TextAreaField
+          label="חתימה למיילים"
+          name="emailSignature"
+          defaultValue={fieldValue(state, "emailSignature", profile.emailSignature)}
+          hint="תתווסף בסוף כל הצעה שנשלחת מהמערכת"
+          error={errors?.emailSignature}
+        />
+      )}
+      <div className="md:col-span-2">
         <SubmitButton arrow>שמירה</SubmitButton>
       </div>
     </form>
