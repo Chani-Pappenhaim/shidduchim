@@ -8,9 +8,9 @@ export default function WorkspaceLoading() {
         <div className="h-12 w-56 bg-mist" />
         <div className="mt-2 h-4 w-48 bg-mist" />
       </div>
-      <div className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]">
+      <div className="grid gap-5 sm:grid-cols-[repeat(auto-fill,minmax(14rem,1fr))]">
         {Array.from({ length: PLACEHOLDER_CARDS }, (_, i) => (
-          <div key={i} className="aspect-[4/5] border-2 border-line bg-mist" />
+          <div key={i} className="h-26 border-2 border-line bg-mist" />
         ))}
       </div>
     </div>
