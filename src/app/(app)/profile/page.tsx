@@ -17,7 +17,7 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader title="הפרופיל שלי" subtitle={profile.email} />
-      <div className="flex flex-col gap-12">
+      <div className="flex flex-col gap-8">
         <Section title="פרטים אישיים">
           <ProfileForm profile={profile} showEmailSignature={isProposalMailEnabled()} />
         </Section>

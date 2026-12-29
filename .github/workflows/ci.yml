@@ -1,0 +1,59 @@
+name: CI
+
+# Runs what Cloudflare runs, on Linux, before a version reaches main
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: "false"
+
+jobs:
+  code:
+    name: Types, lint and unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx eslint src
+      - run: npm test
+
+  database:
+    name: Migrations and database tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: cp .env.example .env
+      # Applies every migration to an empty database, as a new environment would
+      - run: npm run db:migrate
+      - run: npm run test:db
+
+  build:
+    name: Cloudflare build and smoke test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      # The same install and build commands as Cloudflare Workers Builds
+      - run: npm ci
+      - run: npx opennextjs-cloudflare build
+      - run: npm run check:bundle
+      - run: npm run check:smoke

@@ -44,11 +44,16 @@ export const candidateFiltersSchema = z.object({
   page: pageNumberSchema,
 });
 
-export const ADVANCED_FILTER_KEYS = ["minAge", "maxAge", "minHeight", "maxHeight", "city", "community", "occupation", "notProposed"] as const;
+const PANEL_FILTER_KEYS = ["status", "minAge", "maxAge", "minHeight", "maxHeight", "city", "community", "occupation", "notProposed"] as const;
 
 // The filters as URL params, for paging links that keep the current search
 export function filterParams(filters: CandidateFilters): Record<string, string | number | undefined> {
   return { ...filters, page: undefined };
+}
+
+// How many filters are on, not counting the free text search
+export function countFilters(filters: CandidateFilters): number {
+  return PANEL_FILTER_KEYS.filter((key) => filters[key] !== undefined).length;
 }
 
 export function hasFilters(filters: CandidateFilters): boolean {

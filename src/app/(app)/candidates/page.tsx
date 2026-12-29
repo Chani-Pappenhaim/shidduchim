@@ -41,8 +41,10 @@ export default async function CandidatesPage({ searchParams }: { searchParams: S
           </LinkButton>
         }
       />
-      <SideTabs active={side} counts={counts} />
-      <CandidateFilters side={side} filters={filters} clearHref={routes.candidates(side)} />
+      <div className="relative mb-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <SideTabs active={side} counts={counts} />
+        <CandidateFilters side={side} filters={filters} clearHref={routes.candidates(side)} />
+      </div>
 
       {items.length === 0 ? (
         <EmptyState title={isFiltered ? "לא נמצאו תוצאות" : `עוד אין ${labels.many}`}>

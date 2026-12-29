@@ -10,7 +10,7 @@ export default async function NewCandidatePage({ searchParams }: { searchParams:
   const side = sideFromSlug((await searchParams).side);
   return (
     <>
-      <PageHeader compact title="כרטיס חדש" subtitle="רק שם פרטי ושם משפחה הם חובה, את השאר אפשר להשלים אחר כך" />
+      <PageHeader title="כרטיס חדש" subtitle="רק שם פרטי ושם משפחה הם חובה, את השאר אפשר להשלים אחר כך" />
       <CandidateForm key={side} side={side} cancelHref={routes.candidates(side)} />
     </>
   );

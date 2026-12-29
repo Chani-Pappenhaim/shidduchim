@@ -30,8 +30,8 @@ type StatProps = { label: string; value: number; href: string; block: string; in
 function Stat({ label, value, href, block, index }: StatProps) {
   return (
     <Link href={href} className="block">
-      <BlockCard block={block} index={index} className="gap-1 p-4">
-        <span className="font-display text-7xl leading-none">{value}</span>
+      <BlockCard block={block} index={index} className="flex-row items-center gap-3 px-4 py-2.5">
+        <span className="font-display text-4xl leading-none">{value}</span>
         <span className="text-sm font-medium">{label}</span>
       </BlockCard>
     </Link>
@@ -68,14 +68,14 @@ export default async function DashboardPage() {
         }
       />
 
-      <div className="mb-14 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4">
+      <div className="mb-8 grid grid-cols-2 gap-x-5 gap-y-5 lg:grid-cols-4">
         <Stat label="בחורים" value={sides.MALE} href={routes.candidates(Side.MALE)} block="bg-teal" index={0} />
         <Stat label="בחורות" value={sides.FEMALE} href={routes.candidates(Side.FEMALE)} block="bg-coral" index={1} />
         <Stat label="הצעות פתוחות" value={openCount} href={routes.introductions} block="bg-sky" index={2} />
         <Stat label="אירוסין השנה" value={engagedThisYear} href={`${routes.engagements}?by=me`} block="bg-lime" index={3} />
       </div>
 
-      <div className="grid gap-12 lg:grid-cols-[1fr_400px]">
+      <div className="grid gap-8 lg:grid-cols-[1fr_400px]">
         <Section
           title="הצעות בתנועה"
           actions={
@@ -107,7 +107,7 @@ export default async function DashboardPage() {
             {dueReminders.length > 0 ? (
               <ReminderList reminders={dueReminders} />
             ) : (
-              <p className="border-2 border-dashed border-line px-4 py-6 text-center text-muted">אין משימות להיום</p>
+              <p className="border-2 border-dashed border-line px-4 py-4 text-center text-muted">אין משימות להיום</p>
             )}
             <ReminderForm />
           </div>
@@ -115,7 +115,7 @@ export default async function DashboardPage() {
       </div>
 
       {weddings.length > 0 && (
-        <div className="mt-14">
+        <div className="mt-8">
           <Section
             title="חתונות קרובות"
             actions={
