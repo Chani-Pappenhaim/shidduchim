@@ -1,12 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { registerAction } from "@/actions/auth";
 import { emptyFormState } from "@/lib/form-state";
-import { TextField } from "@/components/ui/field";
+import { CheckboxField, TextField } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
+
+// Opens in a new tab so the half-filled form is kept
+function PolicyLink({ href, children }: { href: string; children: string }) {
+  return (
+    <Link href={href} target="_blank" className="underline underline-offset-4">
+      {children}
+    </Link>
+  );
+}
 
 export function RegisterForm() {
   const [state, action] = useActionState(registerAction, emptyFormState);
@@ -22,6 +32,17 @@ export function RegisterForm() {
         required
         hint="8 תווים לפחות"
         error={state.fieldErrors?.password}
+      />
+      <CheckboxField
+        label={
+          <span>
+            קראתי ואני מסכים/ה ל<PolicyLink href="/terms">תנאי השימוש</PolicyLink> ול<PolicyLink href="/privacy">מדיניות הפרטיות</PolicyLink>
+          </span>
+        }
+        name="acceptTerms"
+        required
+        defaultChecked={!!state.values?.acceptTerms}
+        error={state.fieldErrors?.acceptTerms}
       />
       <SubmitButton size="lg" arrow pendingLabel="יוצרים חשבון…">
         פתיחת חשבון

@@ -63,17 +63,20 @@ export function SelectField({ label, error, hint, className, id, name, children,
   );
 }
 
-export function CheckboxField({ label, hint, className, id, name, ...props }: Omit<FieldProps, "error"> & ComponentProps<"input">) {
+type CheckboxProps = Omit<FieldProps, "label"> & { label: ReactNode } & ComponentProps<"input">;
+
+export function CheckboxField({ label, error, hint, className, id, name, ...props }: CheckboxProps) {
   const fieldId = id ?? name!;
+  const message = Array.isArray(error) ? error[0] : error;
   return (
     <div className={cn("flex flex-col gap-1", className)}>
       <label htmlFor={fieldId} className="flex cursor-pointer items-center gap-3 font-medium">
-        <input id={fieldId} name={name} type="checkbox" className="size-5 cursor-pointer accent-ink" {...describeField(fieldId, { hint })} {...props} />
+        <input id={fieldId} name={name} type="checkbox" className="size-5 shrink-0 cursor-pointer accent-ink" {...describeField(fieldId, { error, hint })} {...props} />
         {label}
       </label>
-      {hint && (
-        <p id={messageId(fieldId)} className="text-sm text-muted">
-          {hint}
+      {(message || hint) && (
+        <p id={messageId(fieldId)} className={cn("text-sm", message ? "text-danger" : "text-muted")}>
+          {message || hint}
         </p>
       )}
     </div>

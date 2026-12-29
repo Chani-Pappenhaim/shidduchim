@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { changePasswordSchema, deleteAccountSchema, forgotPasswordSchema, resetPasswordSchema } from "./matchmaker";
+import { changePasswordSchema, deleteAccountSchema, forgotPasswordSchema, registerSchema, resetPasswordSchema } from "./matchmaker";
 
 const valid = { currentPassword: "old-secret", newPassword: "new-secret-1", confirmPassword: "new-secret-1" };
 
@@ -16,6 +16,15 @@ describe("changePasswordSchema", () => {
     const result = changePasswordSchema.safeParse({ ...valid, ...change });
     expect(result.success).toBe(false);
     expect(result.error?.issues.map((issue) => issue.path[0])).toContain(field);
+  });
+});
+
+describe("registerSchema", () => {
+  const account = { name: "רחל", email: "rachel@example.com", password: "new-secret-1" };
+
+  it("opens an account only when the terms were accepted", () => {
+    expect(registerSchema.safeParse({ ...account, acceptTerms: "on" }).success).toBe(true);
+    expect(registerSchema.safeParse(account).error?.issues.map((issue) => issue.path[0])).toEqual(["acceptTerms"]);
   });
 });
 
