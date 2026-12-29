@@ -89,7 +89,7 @@ export function getCandidate(matchmakerId: string, id: string) {
   return db.candidate.findFirst({
     where: { id, matchmakerId },
     include: {
-      files: { orderBy: { kind: "asc" } },
+      files: { orderBy: [{ kind: "asc" }, { isPrimary: "desc" }, { createdAt: "asc" }] },
       notes: { orderBy: { createdAt: "desc" } },
     },
   });

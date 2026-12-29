@@ -24,6 +24,12 @@ export const FILE_RULES: Record<FileKind, { label: string; mimeTypes: string[]; 
 
 export const MAX_UPLOAD_BYTES = Math.max(...Object.values(FILE_RULES).map((r) => r.maxBytes));
 
+// Photos one candidate may have
+export const MAX_PHOTOS = 6;
+
+// All files of one form together, just under the request size the server accepts
+export const MAX_FORM_UPLOAD_BYTES = 15 * MB;
+
 export function formatBytes(bytes: number): string {
   return bytes >= MB ? `${(bytes / MB).toFixed(1)} MB` : `${Math.ceil(bytes / 1024)} KB`;
 }
