@@ -17,6 +17,11 @@ type Props = {
   footer?: ReactNode;
 };
 
+// Grid of candidate cards: two in a row on a phone, and as many small ones as fit on wider screens
+export function CandidateGrid({ children }: { children: ReactNode }) {
+  return <ul className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]">{children}</ul>;
+}
+
 // Editorial card with a flat color block offset behind it
 export function CandidateCard({ candidate, index = 0, href = routes.candidate(candidate.id), footer }: Props) {
   const meta = [ageLabel(candidate), candidate.city, candidate.community].filter(Boolean).join(" · ");
@@ -26,9 +31,9 @@ export function CandidateCard({ candidate, index = 0, href = routes.candidate(ca
       <article className="flex flex-1 flex-col">
         <Link href={href} className="flex flex-1 flex-col">
           <CandidateAvatar candidate={candidate} photoId={candidate.files[0]?.id} className="border-b-2 border-ink" />
-          <div className="flex flex-1 flex-col gap-2 p-4">
-            <div className="flex items-start justify-between gap-2">
-              <h2 className="font-display text-3xl leading-none">{fullName(candidate)}</h2>
+          <div className="flex flex-1 flex-col gap-1.5 p-3">
+            <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
+              <h2 className="font-display text-2xl leading-none">{fullName(candidate)}</h2>
               <StatusBadge status={candidate.status} side={candidate.side} />
             </div>
             {meta && <p className="text-sm text-muted">{meta}</p>}

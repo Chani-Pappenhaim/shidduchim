@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import { CandidateCard } from "@/components/candidates/candidate-card";
+import { CandidateCard, CandidateGrid } from "@/components/candidates/candidate-card";
 import { CandidateFilters } from "@/components/candidates/candidate-filters";
 import { IntroductionStatusBadge } from "@/components/introductions/introduction-status-badge";
 import { ProposeButton } from "@/components/introductions/propose-button";
@@ -64,7 +64,7 @@ export default async function MatchPage({ params, searchParams }: Props) {
           </Link>
         </EmptyState>
       ) : (
-        <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        <CandidateGrid>
           {items.map((partner, index) => {
             const introduction = byPartner.get(partner.id);
             return (
@@ -89,7 +89,7 @@ export default async function MatchPage({ params, searchParams }: Props) {
               </li>
             );
           })}
-        </ul>
+        </CandidateGrid>
       )}
       <Pagination page={filters.page} pageCount={pageCount} hrefFor={hrefFor} />
     </>
