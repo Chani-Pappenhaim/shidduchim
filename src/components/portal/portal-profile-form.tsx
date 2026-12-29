@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { savePortalProfileAction } from "@/actions/portal";
+import { SIDE_LABELS } from "@/lib/candidates";
 import { emptyFormState, fieldValue } from "@/lib/form-state";
 import { toDateInputValue } from "@/lib/format";
 import { TextAreaField, TextField } from "@/components/ui/field";
@@ -29,7 +30,7 @@ export function PortalProfileForm({ profile }: { profile: PortalProfile }) {
         <TextField label="גובה (ס״מ)" name="heightCm" type="number" inputMode="numeric" defaultValue={value("heightCm")} error={errors?.heightCm} />
         <TextField label="עיר" name="city" defaultValue={value("city")} error={errors?.city} />
         <TextField label="קהילה / חוג" name="community" defaultValue={value("community")} error={errors?.community} />
-        <TextField label="עיסוק / מקום לימודים" name="occupation" defaultValue={value("occupation")} error={errors?.occupation} />
+        <TextField label={SIDE_LABELS[profile.side].studies} name="occupation" defaultValue={value("occupation")} error={errors?.occupation} />
         <TextField label="טלפון" name="phone" type="tel" dir="ltr" defaultValue={value("phone")} error={errors?.phone} />
         <TextAreaField label="קצת עליי" name="about" defaultValue={value("about")} error={errors?.about} className="md:col-span-2" />
         <TextAreaField label="מה אני מחפש/ת" name="lookingFor" defaultValue={value("lookingFor")} error={errors?.lookingFor} />

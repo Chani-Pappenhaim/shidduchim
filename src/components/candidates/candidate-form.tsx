@@ -69,7 +69,7 @@ export function CandidateForm({ side: initialSide, candidate, cancelHref }: Prop
         <TextField label="גובה (ס״מ)" name="heightCm" type="number" inputMode="numeric" defaultValue={value("heightCm")} error={errors?.heightCm} />
         <TextField label="עיר" name="city" defaultValue={value("city")} error={errors?.city} />
         <TextField label="קהילה / חוג" name="community" defaultValue={value("community")} error={errors?.community} />
-        <TextField label="עיסוק / מקום לימודים" name="occupation" defaultValue={value("occupation")} error={errors?.occupation} />
+        <TextField label={SIDE_LABELS[side].studies} name="occupation" defaultValue={value("occupation")} error={errors?.occupation} />
         {candidate && isTaken(candidate.status) ? (
           <TextField
             label="סטטוס"
