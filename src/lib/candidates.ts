@@ -4,9 +4,9 @@ import { CandidateStatus, Side } from "@/generated/prisma/enums";
 
 export const SIDES = [Side.MALE, Side.FEMALE] as const;
 
-export const SIDE_LABELS: Record<Side, { one: string; many: string; new: string; slug: string }> = {
-  MALE: { one: "בחור", many: "בחורים", new: "בחור חדש", slug: "male" },
-  FEMALE: { one: "בחורה", many: "בחורות", new: "בחורה חדשה", slug: "female" },
+export const SIDE_LABELS: Record<Side, { one: string; many: string; new: string; slug: string; studies: string }> = {
+  MALE: { one: "בחור", many: "בחורים", new: "בחור חדש", slug: "male", studies: "ישיבה" },
+  FEMALE: { one: "בחורה", many: "בחורות", new: "בחורה חדשה", slug: "female", studies: "סמינר" },
 };
 
 export function sideFromSlug(slug: string | undefined): Side {

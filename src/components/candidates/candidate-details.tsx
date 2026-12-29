@@ -1,5 +1,5 @@
 import type { Candidate } from "@/generated/prisma/client";
-import { ageLabel } from "@/lib/candidates";
+import { ageLabel, SIDE_LABELS } from "@/lib/candidates";
 import { formatDate } from "@/lib/format";
 
 // Key facts of a candidate as a compact definition list, skipping empty values
@@ -10,7 +10,7 @@ export function CandidateDetails({ candidate }: { candidate: Candidate }) {
     ["גובה", candidate.heightCm ? `${candidate.heightCm} ס״מ` : null],
     ["עיר", candidate.city],
     ["קהילה", candidate.community],
-    ["עיסוק", candidate.occupation],
+    [SIDE_LABELS[candidate.side].studies, candidate.occupation],
     ["טלפון", candidate.phone],
     ["מייל", candidate.email],
   ];

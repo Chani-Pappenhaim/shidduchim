@@ -11,7 +11,7 @@ const rachel = {
   birthDate: new Date(2003, 0, 1),
   city: "ירושלים",
   community: null,
-  occupation: "גננת",
+  occupation: "סמינר הדוגמה",
   heightCm: 165,
   parentsInfo: null,
   about: "שמחה ונעימה",
@@ -27,10 +27,16 @@ describe("proposalDraft", () => {
     expect(body).toContain("שלום יוסף,");
     expect(body).toContain("גיל: 23");
     expect(body).toContain("גובה: 165 ס״מ");
+    expect(body).toContain("סמינר: סמינר הדוגמה");
     expect(body).toContain("קצת עליה: שמחה ונעימה");
     expect(body).not.toContain("קהילה");
     expect(body).not.toContain("מה היא מחפשת");
     expect(body.endsWith("חנה כהן\n050-1234567")).toBe(true);
+  });
+
+  it("names the place of study by side", () => {
+    const { body } = proposalDraft({ ...rachel, side: Side.MALE, occupation: "ישיבת הדוגמה" }, "רחל", sender, now);
+    expect(body).toContain("ישיבה: ישיבת הדוגמה");
   });
 
   it("prefers the matchmaker's own signature", () => {

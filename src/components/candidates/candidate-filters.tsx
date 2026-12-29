@@ -49,7 +49,7 @@ export function CandidateFilters({ side, filters, clearHref, canHideProposed = f
           type="search"
           name="q"
           defaultValue={filters.q}
-          placeholder="חיפוש לפי שם, עיר, קהילה או עיסוק"
+          placeholder={`חיפוש לפי שם, עיר, קהילה או ${SIDE_LABELS[side].studies}`}
           aria-label="חיפוש"
           className={`${control} min-w-0 flex-1 basis-64`}
         />
@@ -71,14 +71,14 @@ export function CandidateFilters({ side, filters, clearHref, canHideProposed = f
 
       <details open={advancedOpen} className="group border-2 border-ink bg-mist">
         <summary className="cursor-pointer select-none px-4 py-3 font-medium marker:content-none">
-          <span aria-hidden className="inline-block transition-transform group-open:rotate-90">◂</span> סינון מתקדם: גיל, גובה, עיר, עיסוק
+          <span aria-hidden className="inline-block transition-transform group-open:rotate-90">◂</span> סינון מתקדם: גיל, גובה, עיר, {SIDE_LABELS[side].studies}
         </summary>
         <div className="grid gap-4 border-t-2 border-ink p-4 sm:grid-cols-2 lg:grid-cols-4">
           <Range label="גיל" name="Age" filters={filters} min={16} max={99} />
           <Range label="גובה (ס״מ)" name="Height" filters={filters} min={120} max={230} />
           <TextFilter label="עיר" name="city" filters={filters} />
           <TextFilter label="קהילה / חוג" name="community" filters={filters} />
-          <TextFilter label="עיסוק / מקום לימודים" name="occupation" filters={filters} />
+          <TextFilter label={SIDE_LABELS[side].studies} name="occupation" filters={filters} />
           {canHideProposed && (
             <label className="flex items-center gap-2 self-end pb-2.5 text-sm font-medium">
               <input type="checkbox" name="notProposed" value="1" defaultChecked={!!filters.notProposed} className="size-5 accent-ink" />

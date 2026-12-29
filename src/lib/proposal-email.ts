@@ -1,5 +1,5 @@
 import { Side } from "@/generated/prisma/enums";
-import { ageFrom, fullName } from "./candidates";
+import { ageFrom, fullName, SIDE_LABELS } from "./candidates";
 
 // Draft of a match proposal email. Only details meant for the other family are included:
 // never private notes, files or the candidate's own contact details.
@@ -35,7 +35,7 @@ function profileLines(candidate: ProposalCandidate, now: Date): string[] {
     ["גיל", age],
     ["עיר", candidate.city],
     ["קהילה", candidate.community],
-    ["עיסוק", candidate.occupation],
+    [SIDE_LABELS[candidate.side].studies, candidate.occupation],
     ["גובה", candidate.heightCm && `${candidate.heightCm} ס״מ`],
     ["משפחה", candidate.parentsInfo],
     [he ? "קצת עליו" : "קצת עליה", candidate.about],
