@@ -55,7 +55,9 @@ export default async function MatchPage({ params, searchParams }: Props) {
           </LinkButton>
         }
       />
-      <CandidateFilters side={partnerSide} filters={filters} clearHref={routes.match(candidate.id)} canHideProposed />
+      <div className="relative mb-5 flex">
+        <CandidateFilters side={partnerSide} filters={filters} clearHref={routes.match(candidate.id)} canHideProposed />
+      </div>
 
       {items.length === 0 ? (
         <EmptyState title={`לא נמצאו ${partners.many}`}>

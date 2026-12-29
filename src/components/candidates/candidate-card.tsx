@@ -22,7 +22,8 @@ export function CandidateGrid({ children }: { children: ReactNode }) {
   return <ul className="grid grid-cols-2 gap-x-5 gap-y-7 sm:grid-cols-[repeat(auto-fill,minmax(11rem,1fr))]">{children}</ul>;
 }
 
-// Editorial card with a flat color block offset behind it
+// Editorial card with a flat color block offset behind it. Room for every line is kept even when a detail is missing,
+// so all cards have the same height
 export function CandidateCard({ candidate, index = 0, href = routes.candidate(candidate.id), footer }: Props) {
   const meta = [ageLabel(candidate), candidate.city, candidate.community].filter(Boolean).join(" · ");
 
@@ -30,17 +31,19 @@ export function CandidateCard({ candidate, index = 0, href = routes.candidate(ca
     <BlockCard block={BLOCKS[index % BLOCKS.length]} index={index}>
       <article className="flex flex-1 flex-col">
         <Link href={href} className="flex flex-1 flex-col">
-          <CandidateAvatar candidate={candidate} photoId={candidate.files[0]?.id} className="border-b-2 border-ink" />
-          <div className="flex flex-1 flex-col gap-1.5 p-3">
-            <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
-              <h2 className="font-display text-2xl leading-none">{fullName(candidate)}</h2>
+          <div className="relative">
+            <CandidateAvatar candidate={candidate} photoId={candidate.files[0]?.id} className="border-b-2 border-ink" />
+            <span className="absolute start-2 top-2 flex">
               <StatusBadge status={candidate.status} side={candidate.side} />
-            </div>
-            {meta && <p className="text-sm text-muted">{meta}</p>}
-            {candidate.occupation && <p className="line-clamp-1 text-sm">{candidate.occupation}</p>}
+            </span>
+          </div>
+          <div className="flex flex-1 flex-col gap-1.5 p-3">
+            <h2 className="truncate font-display text-2xl leading-none">{fullName(candidate)}</h2>
+            <p className="line-clamp-2 min-h-[2lh] text-sm text-muted">{meta}</p>
+            <p className="line-clamp-1 min-h-[1lh] text-sm">{candidate.occupation}</p>
           </div>
         </Link>
-        {footer && <div className="border-t-2 border-ink p-3">{footer}</div>}
+        {footer && <div className="flex min-h-16 flex-col justify-center border-t-2 border-ink p-3">{footer}</div>}
       </article>
     </BlockCard>
   );
