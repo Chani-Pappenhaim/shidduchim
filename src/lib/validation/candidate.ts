@@ -20,9 +20,6 @@ export const candidateSchema = z.object({
   status: z.enum(MANUAL_STATUSES).optional(),
 });
 
-// Form button that saves the new card and opens a blank one for the other side
-export const ADD_OTHER_SIDE = "addOtherSide";
-
 export const noteSchema = z.object({
   candidateId: z.string().min(1),
   body: requiredText("הערה", 3000),

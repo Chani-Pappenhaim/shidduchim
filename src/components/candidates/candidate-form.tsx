@@ -1,10 +1,9 @@
 "use client";
 
-import { useActionState, type ReactNode } from "react";
+import { useActionState, useState, type ReactNode } from "react";
 import { saveCandidateAction } from "@/actions/candidates";
 import type { Side } from "@/generated/prisma/enums";
-import { isTaken, MANUAL_STATUSES, oppositeSide, SIDE_LABELS, statusLabel } from "@/lib/candidates";
-import { ADD_OTHER_SIDE } from "@/lib/validation/candidate";
+import { isTaken, MANUAL_STATUSES, SIDE_LABELS, statusLabel } from "@/lib/candidates";
 import { FILE_RULES, formatBytes } from "@/lib/files";
 import { emptyFormState, fieldValue } from "@/lib/form-state";
 import { toDateInputValue } from "@/lib/format";
@@ -13,9 +12,11 @@ import { LinkButton } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { SidePicker } from "./side-picker";
 import type { EditableCandidate } from "@/server/services/candidate-service";
 
 type Props = {
+  // Preselected side; a new card can still switch, an existing one cannot
   side: Side;
   candidate?: EditableCandidate;
   cancelHref: string;
@@ -31,7 +32,8 @@ function Fieldset({ legend, className, children }: { legend: string; className: 
   );
 }
 
-export function CandidateForm({ side, candidate, cancelHref }: Props) {
+export function CandidateForm({ side: initialSide, candidate, cancelHref }: Props) {
+  const [side, setSide] = useState(initialSide);
   const [state, action] = useActionState(saveCandidateAction, emptyFormState);
   const errors = state.fieldErrors;
   const value = (name: keyof EditableCandidate) => fieldValue(state, name, candidate?.[name] as string | number | null | undefined);
@@ -44,8 +46,14 @@ export function CandidateForm({ side, candidate, cancelHref }: Props) {
 
   return (
     <form action={action} className="flex flex-col gap-5">
-      <input type="hidden" name="side" value={side} />
-      {candidate && <input type="hidden" name="candidateId" value={candidate.id} />}
+      {candidate ? (
+        <>
+          <input type="hidden" name="side" value={side} />
+          <input type="hidden" name="candidateId" value={candidate.id} />
+        </>
+      ) : (
+        <SidePicker side={side} onChange={setSide} />
+      )}
       <FormMessage message={state.error} />
 
       <Fieldset legend="פרטים" className="grid-cols-2 lg:grid-cols-4">
@@ -117,11 +125,6 @@ export function CandidateForm({ side, candidate, cancelHref }: Props) {
         <SubmitButton arrow>
           {candidate ? "שמירת שינויים" : "יצירת כרטיס"}
         </SubmitButton>
-        {!candidate && (
-          <SubmitButton name={ADD_OTHER_SIDE} value="1" variant="accent">
-            שמירה והוספת {SIDE_LABELS[oppositeSide(side)].one}
-          </SubmitButton>
-        )}
         <LinkButton href={cancelHref} variant="secondary">
           ביטול
         </LinkButton>

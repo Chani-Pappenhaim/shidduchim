@@ -30,8 +30,7 @@ export function safeRedirectPath(value: unknown, fallback: string): string {
 // Central place for app URLs that are built in more than one spot
 export const routes = {
   candidates: (side: Side) => `/candidates?side=${SIDE_LABELS[side].slug}`,
-  // With savedId, the page also confirms the card that was just saved
-  newCandidate: (side: Side, savedId?: string) => withQuery("/candidates/new", { side: SIDE_LABELS[side].slug, saved: savedId }),
+  newCandidate: (side: Side) => `/candidates/new?side=${SIDE_LABELS[side].slug}`,
   candidate: (id: string) => `/candidates/${id}`,
   editCandidate: (id: string) => `/candidates/${id}/edit`,
   match: (candidateId: string) => `/candidates/${candidateId}/match`,
