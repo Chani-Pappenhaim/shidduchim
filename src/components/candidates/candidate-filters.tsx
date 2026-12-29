@@ -42,7 +42,7 @@ function TextFilter({ label, name, filters }: { label: string; name: "city" | "c
 export function CandidateFilters({ side, filters, clearHref, canHideProposed = false }: Props) {
   const advancedOpen = ADVANCED_FILTER_KEYS.some((key) => filters[key] !== undefined);
   return (
-    <form role="search" className="mb-8 flex flex-col gap-3">
+    <form role="search" className="mb-5 flex flex-col gap-3">
       <input type="hidden" name="side" value={SIDE_LABELS[side].slug} />
       <div className="flex flex-wrap items-center gap-2">
         <input

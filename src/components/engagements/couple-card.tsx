@@ -20,12 +20,12 @@ export function CoupleCard({ engagement, index = 0 }: { engagement: EngagementIt
             <PartnerAvatar candidate={engagement.male} name={maleName} className="border-l-2 border-ink" />
             <PartnerAvatar candidate={engagement.female} name={femaleName} />
           </div>
-          <div className="flex flex-1 flex-col gap-2 p-4">
+          <div className="flex flex-1 flex-col gap-1.5 p-3">
             <div className="flex flex-wrap gap-2">
               <CoupleStateBadge state={state} />
               <MatchSourceBadge byMatchmaker={engagement.byMatchmaker} madeBy={engagement.madeBy} />
             </div>
-            <h2 className="font-display text-3xl leading-none">
+            <h2 className="font-display text-2xl leading-none">
               {maleName} ו{femaleName}
             </h2>
             <p className="mt-auto text-sm text-muted">

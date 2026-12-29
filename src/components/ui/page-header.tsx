@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { cn } from "@/lib/cn";
 
 type Props = {
   title: string;
@@ -7,18 +6,16 @@ type Props = {
   actions?: ReactNode;
   // Optional visual next to the title, hidden on small screens
   decoration?: ReactNode;
-  // Smaller title and margins, for pages that are mostly a form
-  compact?: boolean;
 };
 
-// Large editorial page title with optional actions
-export function PageHeader({ title, subtitle, actions, decoration, compact = false }: Props) {
+// Editorial page title with optional actions, kept low so the content starts high on the page
+export function PageHeader({ title, subtitle, actions, decoration }: Props) {
   return (
-    <header className={cn("flex flex-wrap items-end justify-between gap-4 border-b-2 border-ink", compact ? "mb-4 pb-3" : "mb-8 pb-5")}>
+    <header className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b-2 border-ink pb-3">
       <div className="flex items-center gap-5">
         <div>
-          <h1 className={cn("font-display", compact ? "text-5xl" : "text-6xl md:text-7xl")}>{title}</h1>
-          {subtitle && <p className={cn("text-muted", compact ? "mt-1 text-sm" : "mt-2")}>{subtitle}</p>}
+          <h1 className="font-display text-5xl">{title}</h1>
+          {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
         </div>
         {decoration && <div className="hidden md:block">{decoration}</div>}
       </div>

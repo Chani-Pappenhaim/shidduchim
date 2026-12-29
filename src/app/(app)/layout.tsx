@@ -12,7 +12,7 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
       <SkipLink />
       <AppHeader name={profile.name} isAdmin={isAdmin(profile.email)} />
       <FeedbackButton />
-      <main id={MAIN_ID} tabIndex={-1} className="mx-auto max-w-7xl px-4 pb-24 pt-10 focus:outline-none md:px-8">{children}</main>
+      <main id={MAIN_ID} tabIndex={-1} className="mx-auto max-w-7xl px-4 pb-24 pt-6 focus:outline-none md:px-8">{children}</main>
     </>
   );
 }

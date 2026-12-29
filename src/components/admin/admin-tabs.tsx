@@ -9,5 +9,5 @@ export type AdminPage = (typeof ADMIN_PAGES)[number]["key"];
 
 // Switches between the admin pages
 export function AdminTabs({ current }: { current: AdminPage }) {
-  return <FilterTabs label="עמודי ניהול" className="mb-8" tabs={ADMIN_PAGES.map((page) => ({ ...page, selected: page.key === current }))} />;
+  return <FilterTabs label="עמודי ניהול" className="mb-6" tabs={ADMIN_PAGES.map((page) => ({ ...page, selected: page.key === current }))} />;
 }
