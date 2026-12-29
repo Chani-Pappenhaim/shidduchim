@@ -6,7 +6,7 @@ import { routes } from "@/lib/routes";
 
 export function SideTabs({ active, counts }: { active: Side; counts: Record<Side, number> }) {
   return (
-    <nav aria-label="צד" className="mb-6 flex gap-2">
+    <nav aria-label="צד" className="flex gap-2">
       {SIDES.map((side) => {
         const selected = side === active;
         return (
@@ -15,11 +15,11 @@ export function SideTabs({ active, counts }: { active: Side; counts: Record<Side
             href={routes.candidates(side)}
             aria-current={selected ? "page" : undefined}
             className={cn(
-              "flex items-baseline gap-2 border-2 border-ink px-5 py-2 transition-colors",
+              "flex gap-2 border-2 border-ink h-11 items-center px-4 transition-colors",
               selected ? "bg-ink text-paper" : "bg-paper hover:bg-lime",
             )}
           >
-            <span className="font-display text-3xl">{SIDE_LABELS[side].many}</span>
+            <span className="font-display text-2xl">{SIDE_LABELS[side].many}</span>
             <span className={cn("text-sm", selected ? "text-lime" : "text-ink-soft")}>{counts[side]}</span>
           </Link>
         );
