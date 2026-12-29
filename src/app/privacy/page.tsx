@@ -3,7 +3,7 @@ import { Clause, ContactEmailLink, LegalPage } from "@/components/layout/legal-p
 
 export const metadata: Metadata = { title: "מדיניות פרטיות" };
 
-const UPDATED = "29 בדצמבר 2026";
+const UPDATED = "30 בדצמבר 2026";
 
 // Public page: what the site keeps, why, where, and how to have it removed
 export default function PrivacyPage() {
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
       <Clause title="איזה מידע נשמר">
         <ul className="list-disc ps-5">
           <li>פרטי החשבון של השדכן: שם, מייל, סיסמה (שמורה רק כקוד מוצפן חד-כיווני), ואם מילאת גם טלפון, עיר, כמה מילים עלייך וחתימה למיילים.</li>
-          <li>מה שהשדכן מכניס על המועמדים: פרטים אישיים, תמונה וקובץ רזומה, ההערות הפרטיות שלו, הצעות, פגישות, אירוסין ותזכורות.</li>
+          <li>מה שהשדכן מכניס על המועמדים: פרטים אישיים (ובהם כתובת, אם מולאה), תמונה וקובץ רזומה, ההערות הפרטיות שלו, הצעות, פגישות, אירוסין ותזכורות.</li>
           <li>הודעות ששולחים לנו דרך ״שדכי לנו רעיון״, יחד עם הדף שממנו נשלחו.</li>
           <li>כשמחברים חשבון Gmail: כתובת המייל המחוברת והרשאה לשליחת מיילים בלבד, שנשמרת מוצפנת. אין לנו גישה לקריאת תיבת הדואר.</li>
           <li>מועמד שהוזמן לעדכן את פרטיו: המייל שלו וקוד כניסה זמני.</li>

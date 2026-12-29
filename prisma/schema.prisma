@@ -9,6 +9,13 @@ datasource db {
   provider = "sqlite"
 }
 
+// How the birth date was given; AGE means it is only an estimate
+enum BirthKind {
+  DATE
+  HEBREW
+  AGE
+}
+
 enum Side {
   MALE
   FEMALE
@@ -92,6 +99,8 @@ model Candidate {
   firstName         String
   lastName          String
   birthDate         DateTime?
+  birthKind         BirthKind       @default(DATE)
+  address           String?
   city              String?
   community         String?
   occupation        String?
