@@ -11,8 +11,9 @@ export const candidateSummarySelect = {
   city: true,
   community: true,
   occupation: true,
+  profession: true,
   status: true,
-  files: { where: { kind: "PHOTO" }, select: { id: true } },
+  files: { where: { kind: "PHOTO", isPrimary: true }, select: { id: true } },
 } satisfies Prisma.CandidateSelect;
 
 export type CandidateSummary = Prisma.CandidateGetPayload<{ select: typeof candidateSummarySelect }>;

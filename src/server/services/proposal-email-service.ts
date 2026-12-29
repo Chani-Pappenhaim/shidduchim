@@ -17,6 +17,7 @@ const proposalCandidateSelect = {
   city: true,
   community: true,
   occupation: true,
+  profession: true,
   heightCm: true,
   parentsInfo: true,
   about: true,

@@ -30,7 +30,7 @@ function Range({ label, name, filters, min, max }: { label: string; name: "Age" 
   );
 }
 
-function TextFilter({ label, name, filters }: { label: string; name: "city" | "community" | "occupation"; filters: Filters }) {
+function TextFilter({ label, name, filters }: { label: string; name: "city" | "community" | "occupation" | "profession"; filters: Filters }) {
   return (
     <label className="flex flex-col gap-1.5 text-sm font-medium">
       {label}
@@ -52,7 +52,7 @@ export function CandidateFilters({ side, filters, clearHref, canHideProposed = f
             type="search"
             name="q"
             defaultValue={filters.q}
-            placeholder={`שם, עיר, קהילה או ${SIDE_LABELS[side].studies}`}
+            placeholder={`שם, עיר, ${SIDE_LABELS[side].studies}${side === "FEMALE" ? ", מקצוע" : ""} או קהילה`}
             aria-label="חיפוש"
             className={`${control} min-w-0 flex-1`}
           />
@@ -73,6 +73,7 @@ export function CandidateFilters({ side, filters, clearHref, canHideProposed = f
             </select>
           </label>
           <TextFilter label={SIDE_LABELS[side].studies} name="occupation" filters={filters} />
+          {side === "FEMALE" && <TextFilter label="מקצוע" name="profession" filters={filters} />}
           <Range label="גיל" name="Age" filters={filters} min={16} max={99} />
           <Range label="גובה (ס״מ)" name="Height" filters={filters} min={120} max={230} />
           <TextFilter label="עיר" name="city" filters={filters} />

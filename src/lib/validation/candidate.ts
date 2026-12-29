@@ -1,16 +1,19 @@
 import { z } from "zod";
 import { CandidateStatus, Side } from "@/generated/prisma/enums";
 import { MANUAL_STATUSES } from "@/lib/candidates";
-import { optionalDate, optionalEmail, optionalInt, optionalPhone, optionalText, pageNumberSchema, requiredText } from "./fields";
+import { birthFields, resolveBirth } from "./birth";
+import { optionalEmail, optionalInt, optionalPhone, optionalText, pageNumberSchema, requiredText } from "./fields";
 
-export const candidateSchema = z.object({
+export const candidateFields = z.object({
   side: z.enum(Side),
   firstName: requiredText("שם פרטי", 60),
   lastName: requiredText("שם משפחה", 60),
-  birthDate: optionalDate,
+  ...birthFields,
   city: optionalText(80),
+  address: optionalText(200),
   community: optionalText(80),
   occupation: optionalText(120),
+  profession: optionalText(120),
   heightCm: optionalInt(120, 230),
   phone: optionalPhone,
   email: optionalEmail,
@@ -19,6 +22,8 @@ export const candidateSchema = z.object({
   lookingFor: optionalText(2000),
   status: z.enum(MANUAL_STATUSES).optional(),
 });
+
+export const candidateSchema = candidateFields.transform(resolveBirth);
 
 export const noteSchema = z.object({
   candidateId: z.string().min(1),
@@ -40,11 +45,12 @@ export const candidateFiltersSchema = z.object({
   city: filterText,
   community: filterText,
   occupation: filterText,
+  profession: filterText,
   notProposed: z.literal("1").optional().catch(undefined),
   page: pageNumberSchema,
 });
 
-const PANEL_FILTER_KEYS = ["status", "minAge", "maxAge", "minHeight", "maxHeight", "city", "community", "occupation", "notProposed"] as const;
+const PANEL_FILTER_KEYS = ["status", "minAge", "maxAge", "minHeight", "maxHeight", "city", "community", "occupation", "profession", "notProposed"] as const;
 
 // The filters as URL params, for paging links that keep the current search
 export function filterParams(filters: CandidateFilters): Record<string, string | number | undefined> {

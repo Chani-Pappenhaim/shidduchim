@@ -3,6 +3,7 @@ import { codeMail, inviteMail } from "@/lib/portal-mail";
 import { canResendCode, checkCode, CODE_LENGTH, codeExpiry, inviteExpiry, maskEmail, MAX_CODE_ATTEMPTS, MAX_CODE_SENDS, type CodeCheck } from "@/lib/portal";
 import { routes } from "@/lib/routes";
 import { blanksToNull } from "@/lib/validation/fields";
+import { keepAgeEstimate } from "@/lib/birth";
 import type { PortalProfileInput } from "@/lib/validation/portal";
 import { randomDigits, randomToken, sha256 } from "@/server/crypto";
 import { db, transaction } from "@/server/db";
@@ -120,9 +121,12 @@ const portalProfileSelect = {
   side: true,
   firstName: true,
   birthDate: true,
+  birthKind: true,
   city: true,
+  address: true,
   community: true,
   occupation: true,
+  profession: true,
   heightCm: true,
   phone: true,
   parentsInfo: true,
@@ -142,8 +146,12 @@ export async function getPortalProfile(inviteId: string, now = new Date()) {
 export type PortalProfile = NonNullable<Awaited<ReturnType<typeof getPortalProfile>>>;
 
 export async function updatePortalProfile(inviteId: string, input: PortalProfileInput, now = new Date()): Promise<boolean> {
-  const invite = await db.candidateInvite.findFirst({ where: { id: inviteId, expiresAt: { gt: now } }, select: { candidateId: true } });
+  const invite = await db.candidateInvite.findFirst({
+    where: { id: inviteId, expiresAt: { gt: now } },
+    select: { candidate: { select: { id: true, birthKind: true, birthDate: true } } },
+  });
   if (!invite) return false;
-  await db.candidate.update({ where: { id: invite.candidateId }, data: blanksToNull(input) });
+  const data = blanksToNull(keepAgeEstimate(input, invite.candidate, now));
+  await db.candidate.update({ where: { id: invite.candidate.id }, data });
   return true;
 }

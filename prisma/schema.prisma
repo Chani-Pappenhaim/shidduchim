@@ -9,6 +9,13 @@ datasource db {
   provider = "sqlite"
 }
 
+// How the birth date was given; AGE means it is only an estimate
+enum BirthKind {
+  DATE
+  HEBREW
+  AGE
+}
+
 enum Side {
   MALE
   FEMALE
@@ -92,9 +99,14 @@ model Candidate {
   firstName         String
   lastName          String
   birthDate         DateTime?
+  birthKind         BirthKind       @default(DATE)
+  address           String?
   city              String?
   community         String?
+  // Place of study: yeshiva or seminary
   occupation        String?
+  // Asked for women only
+  profession        String?
   heightCm          Int?
   phone             String?
   email             String?
@@ -128,13 +140,15 @@ model CandidateFile {
   originalName String
   mimeType     String
   sizeBytes    Int
+  // The photo shown on cards; one per candidate that has photos
+  isPrimary    Boolean  @default(false)
   // False only for files stored before encryption, until the daily job encrypts them
   encrypted    Boolean  @default(false)
   createdAt    DateTime @default(now())
 
   candidate Candidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
 
-  @@unique([candidateId, kind])
+  @@index([candidateId, kind, isPrimary])
   @@index([encrypted])
 }
 

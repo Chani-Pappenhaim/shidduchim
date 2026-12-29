@@ -1,6 +1,7 @@
 import "server-only";
 import type { Prisma } from "@/generated/prisma/client";
 import type { Side } from "@/generated/prisma/enums";
+import { keepAgeEstimate } from "@/lib/birth";
 import { birthDateRange, isTaken, TAKEN_STATUSES } from "@/lib/candidates";
 import type { CandidateFilters, CandidateInput } from "@/lib/validation/candidate";
 import { blanksToNull } from "@/lib/validation/fields";
@@ -14,7 +15,7 @@ export type { CandidateSummary } from "./candidate-select";
 
 export const CANDIDATES_PAGE_SIZE = 24;
 
-const SEARCH_FIELDS = ["firstName", "lastName", "city", "community", "occupation"] as const;
+const SEARCH_FIELDS = ["firstName", "lastName", "city", "community", "occupation", "profession"] as const;
 
 // SQLite's LIKE already ignores case for Latin letters, and Hebrew has none
 // Every term must match at least one searchable field, so "משה כהן" finds Moshe Cohen
@@ -42,6 +43,7 @@ function filtersWhere(filters: CandidateFilters, now: Date): Prisma.CandidateWhe
     city: containsText(filters.city),
     community: containsText(filters.community),
     occupation: containsText(filters.occupation),
+    profession: containsText(filters.profession),
     ...searchWhere(filters.q),
   };
 }
@@ -88,7 +90,7 @@ export function getCandidate(matchmakerId: string, id: string) {
   return db.candidate.findFirst({
     where: { id, matchmakerId },
     include: {
-      files: { orderBy: { kind: "asc" } },
+      files: { orderBy: [{ kind: "asc" }, { isPrimary: "desc" }, { createdAt: "asc" }] },
       notes: { orderBy: { createdAt: "desc" } },
     },
   });
@@ -113,9 +115,9 @@ export function createCandidate(matchmakerId: string, input: CandidateInput) {
 
 // Engaged and married statuses follow the engagement, so a form cannot overwrite them
 export async function updateCandidate(matchmakerId: string, id: string, input: CandidateInput) {
-  const current = await db.candidate.findFirst({ where: { id, matchmakerId }, select: { status: true } });
+  const current = await db.candidate.findFirst({ where: { id, matchmakerId }, select: { status: true, birthKind: true, birthDate: true } });
   if (!current) throw new NotFoundError();
-  const { status, ...details } = input;
+  const { status, ...details } = keepAgeEstimate(input, current);
   const cleared = blanksToNull(details);
   const data = isTaken(current.status) || !status ? cleared : { ...cleared, status };
   return db.candidate.update({ where: { id }, data, select: { id: true, side: true } });
