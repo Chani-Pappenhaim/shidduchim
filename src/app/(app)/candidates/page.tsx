@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CandidateCard } from "@/components/candidates/candidate-card";
+import { CandidateCard, CandidateGrid } from "@/components/candidates/candidate-card";
 import { CandidateFilters } from "@/components/candidates/candidate-filters";
 import { SideTabs } from "@/components/candidates/side-tabs";
 import { LinkButton } from "@/components/ui/button";
@@ -49,13 +49,13 @@ export default async function CandidatesPage({ searchParams }: { searchParams: S
           {isFiltered ? "כדאי לנסות חיפוש אחר" : "מוסיפים כרטיס ראשון ומתחילים לשדך"}
         </EmptyState>
       ) : (
-        <ul className="grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+        <CandidateGrid>
           {items.map((candidate, index) => (
             <li key={candidate.id} className="reveal">
               <CandidateCard candidate={candidate} index={index} />
             </li>
           ))}
-        </ul>
+        </CandidateGrid>
       )}
       <Pagination page={filters.page} pageCount={pageCount} hrefFor={hrefFor} />
     </>
