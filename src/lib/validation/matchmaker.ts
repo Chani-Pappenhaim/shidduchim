@@ -7,6 +7,7 @@ export const registerSchema = z.object({
   name: requiredText("שם"),
   email: emailField,
   password: newPassword,
+  acceptTerms: z.literal("on", "כדי לפתוח חשבון צריך לאשר את תנאי השימוש"),
 });
 
 export const loginSchema = z.object({
@@ -45,5 +46,5 @@ export const profileSchema = z.object({
   emailSignature: optionalText(500),
 });
 
-export type RegisterInput = z.infer<typeof registerSchema>;
+export type RegisterInput = Omit<z.infer<typeof registerSchema>, "acceptTerms">;
 export type ProfileInput = z.infer<typeof profileSchema>;
