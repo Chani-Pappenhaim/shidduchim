@@ -29,7 +29,10 @@ const productionSchema = envSchema.refine(
 type Env = z.infer<typeof envSchema>;
 let parsed: Env | undefined;
 
+// Settings left empty in an env file count as not set
+const withoutBlanks = (vars: NodeJS.ProcessEnv) => Object.fromEntries(Object.entries(vars).filter(([, value]) => value !== ""));
+
 // Validated server environment, read on first use so the build never needs the runtime secrets
 export const env = new Proxy({} as Env, {
-  get: (_, key) => (parsed ??= (process.env.NODE_ENV === "production" ? productionSchema : envSchema).parse(process.env))[key as keyof Env],
+  get: (_, key) => (parsed ??= (process.env.NODE_ENV === "production" ? productionSchema : envSchema).parse(withoutBlanks(process.env)))[key as keyof Env],
 });
