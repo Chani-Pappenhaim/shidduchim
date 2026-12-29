@@ -49,6 +49,12 @@ npx wrangler dev --test-scheduled
 curl "http://127.0.0.1:8787/__scheduled?cron=0+4+*+*+*"
 ```
 
+### Checks before a release
+
+GitHub Actions (`.github/workflows/ci.yml`) runs on every push to `develop` and `main`: types, lint, unit tests, migrations and database tests, then the same install and build as Cloudflare, the bundle size limit and a smoke test of the built worker. Merge `develop` into `main` only when they pass.
+
+After changing dependencies, `npm run check:install` tells whether the lock file also works with the npm version Cloudflare uses.
+
 ### Windows: build from a path without Hebrew letters
 
 On Node 22, `fs.cpSync` copies nothing, without an error, into a folder whose path has non-ASCII letters. The OpenNext build then fails with `ENOENT ... open-next.config.edge.mjs`. Map the parent folder to a drive letter and build from there (not from the drive root, where TypeScript finds no files):
