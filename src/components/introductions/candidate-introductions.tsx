@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ageLabel, fullName } from "@/lib/candidates";
+import { cn } from "@/lib/cn";
 import { routes } from "@/lib/routes";
 import type { CandidateIntroduction } from "@/server/services/introduction-service";
 import { CandidateAvatar } from "@/components/candidates/candidate-avatar";
@@ -7,9 +8,9 @@ import { IntroductionStatusBadge } from "./introduction-status-badge";
 
 // Who this candidate was already proposed to, newest activity first
 export function CandidateIntroductions({ introductions }: { introductions: CandidateIntroduction[] }) {
-  if (introductions.length === 0) return <p className="text-muted">עוד לא הוצעו הצעות.</p>;
+  if (introductions.length === 0) return <p className="text-sm text-muted">עוד לא הוצעו הצעות.</p>;
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
+    <ul className={cn("grid gap-3", introductions.length === 1 ? "max-w-md" : "sm:grid-cols-2")}>
       {introductions.map(({ id, status, proposedBy, partner }) => (
         <li key={id}>
           <Link href={routes.introduction(id)} className="flex items-center gap-3 border-2 border-ink p-2 transition-colors hover:bg-mist">
