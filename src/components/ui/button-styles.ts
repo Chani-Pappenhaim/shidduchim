@@ -22,5 +22,5 @@ const sizes: Record<ButtonSize, string> = {
 
 // Shared visual style for buttons and button-looking links
 export function buttonStyles(variant: ButtonVariant = "primary", size: ButtonSize = "md", className?: string) {
-  return cn(base, variants[variant], variant !== "ghost" && sizes[size], className);
+  return cn(base, variants[variant], variant === "ghost" ? "min-h-9 min-w-9" : sizes[size], className);
 }
