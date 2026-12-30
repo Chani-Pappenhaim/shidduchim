@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
 import { registerAction } from "@/actions/auth";
-import { emptyFormState } from "@/lib/form-state";
 import { CheckboxField, TextField } from "@/components/ui/field";
 import { PasswordField } from "@/components/ui/password-field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { useFormAction } from "@/lib/use-form-action";
+import { fieldValue } from "@/lib/form-state";
 
 // Opens in a new tab so the half-filled form is kept
 function PolicyLink({ href, children }: { href: string; children: string }) {
@@ -19,12 +19,12 @@ function PolicyLink({ href, children }: { href: string; children: string }) {
 }
 
 export function RegisterForm() {
-  const [state, action] = useActionState(registerAction, emptyFormState);
+  const [state, action] = useFormAction(registerAction);
   return (
     <form action={action} className="flex flex-col gap-4">
       <FormMessage message={state.error} />
-      <TextField label="שם מלא" name="name" autoComplete="name" required error={state.fieldErrors?.name} />
-      <TextField label="מייל" name="email" type="email" autoComplete="email" dir="ltr" required error={state.fieldErrors?.email} />
+      <TextField label="שם מלא" name="name" autoComplete="name" required defaultValue={fieldValue(state, "name")} error={state.fieldErrors?.name} />
+      <TextField label="מייל" name="email" type="email" autoComplete="email" dir="ltr" required defaultValue={fieldValue(state, "email")} error={state.fieldErrors?.email} />
       <PasswordField
         label="סיסמה"
         name="password"

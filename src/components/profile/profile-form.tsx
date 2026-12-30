@@ -1,17 +1,17 @@
 "use client";
 
-import { useActionState } from "react";
 import { updateProfileAction } from "@/actions/profile";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { useFormAction } from "@/lib/use-form-action";
 
 type Profile = { name: string; phone: string | null; city: string | null; about: string | null; emailSignature: string | null };
 
 // Without the signature field, a signature saved earlier is left as it is
 export function ProfileForm({ profile, showEmailSignature }: { profile: Profile; showEmailSignature: boolean }) {
-  const [state, action] = useActionState(updateProfileAction, emptyFormState);
+  const [state, action] = useFormAction(updateProfileAction);
   const errors = state.fieldErrors;
   return (
     <form action={action} className="grid gap-4 md:grid-cols-3">

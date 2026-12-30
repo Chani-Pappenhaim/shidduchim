@@ -1,17 +1,17 @@
 "use client";
 
-import { useActionState } from "react";
 import { requestPortalCodeAction, verifyPortalCodeAction } from "@/actions/portal";
 import { emptyFormState } from "@/lib/form-state";
 import { CODE_LENGTH } from "@/lib/portal";
 import { TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { useFormAction } from "@/lib/use-form-action";
 
 // Two steps on one screen: send a code to the candidate's email, then type it in
 export function PortalCodeForm({ token, emailHint }: { token: string; emailHint: string }) {
-  const [requested, requestCode] = useActionState(requestPortalCodeAction.bind(null, token), emptyFormState);
-  const [verified, verifyCode] = useActionState(verifyPortalCodeAction.bind(null, token), emptyFormState);
+  const [requested, requestCode] = useFormAction(requestPortalCodeAction.bind(null, token));
+  const [verified, verifyCode] = useFormAction(verifyPortalCodeAction.bind(null, token));
   const codeSent = !!requested.success || verified !== emptyFormState;
 
   return (

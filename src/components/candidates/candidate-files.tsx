@@ -3,6 +3,7 @@ import type { CandidateFile } from "@/generated/prisma/client";
 import { FILE_RULES, formatBytes } from "@/lib/files";
 import { routes } from "@/lib/routes";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
+import { ActionForm } from "@/components/ui/action-form";
 
 export function CandidateFiles({ candidateId, files }: { candidateId: string; files: CandidateFile[] }) {
   if (files.length === 0) return null;
@@ -16,11 +17,11 @@ export function CandidateFiles({ candidateId, files }: { candidateId: string; fi
               {file.originalName} · {formatBytes(file.sizeBytes)}
             </span>
           </a>
-          <form action={deleteFileAction.bind(null, candidateId, file.id)}>
+          <ActionForm action={deleteFileAction.bind(null, candidateId, file.id)}>
             <ConfirmSubmit message="למחוק את הקובץ?" variant="ghost" size="sm" pendingLabel="…" aria-label={`מחיקת ${FILE_RULES[file.kind].label}`}>
               ✕
             </ConfirmSubmit>
-          </form>
+          </ActionForm>
         </li>
       ))}
     </ul>

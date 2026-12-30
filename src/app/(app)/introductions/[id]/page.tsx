@@ -23,6 +23,7 @@ import { requireMatchmakerId } from "@/server/auth/session";
 import { isProposalMailEnabled } from "@/server/mail/google";
 import { getIntroduction, type IntroductionDetails } from "@/server/services/introduction-service";
 import { listOpenReminders } from "@/server/services/reminder-service";
+import { ActionForm } from "@/components/ui/action-form";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -114,12 +115,12 @@ export default async function IntroductionPage({ params }: Props) {
           <Section title="מה היה עד עכשיו">
             <IntroductionTimeline events={introduction.events} />
           </Section>
-          <form action={deleteIntroductionAction}>
+          <ActionForm action={deleteIntroductionAction}>
             <input type="hidden" name="introductionId" value={introduction.id} />
             <ConfirmSubmit message="למחוק את ההצעה וכל הפגישות שלה?" variant="danger" size="sm" pendingLabel="מוחק…">
               מחיקת ההצעה
             </ConfirmSubmit>
-          </form>
+          </ActionForm>
         </aside>
       </div>
     </article>

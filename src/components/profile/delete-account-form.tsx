@@ -1,15 +1,14 @@
 "use client";
 
-import { useActionState } from "react";
 import { deleteAccountAction } from "@/actions/account";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { FormMessage } from "@/components/ui/form-message";
 import { PasswordField } from "@/components/ui/password-field";
-import { emptyFormState } from "@/lib/form-state";
+import { useFormAction } from "@/lib/use-form-action";
 
 // Permanently deletes the matchmaker's account after the password and a second confirmation
 export function DeleteAccountForm() {
-  const [state, action] = useActionState(deleteAccountAction, emptyFormState);
+  const [state, action] = useFormAction(deleteAccountAction);
 
   return (
     <form action={action} className="grid gap-4 border-2 border-danger p-4">

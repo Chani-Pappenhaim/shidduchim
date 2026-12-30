@@ -1,13 +1,14 @@
 "use client";
 
-import { useActionState, useRef } from "react";
+import { useRef } from "react";
 import { recordProposalEmailOpenedAction, sendProposalEmailAction } from "@/actions/proposal-email";
 import { Button } from "@/components/ui/button";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { mailtoUrl, type ProposalRecipient } from "@/lib/proposal-email";
+import { useFormAction } from "@/lib/use-form-action";
 
 type Props = {
   introductionId: string;
@@ -20,7 +21,7 @@ type Props = {
 
 // Editable proposal email, sent from the connected mailbox or opened in the matchmaker's own mail program
 export function ProposalEmailForm({ introductionId, recipient, to, subject, body, sendingFrom }: Props) {
-  const [state, action] = useActionState(sendProposalEmailAction, emptyFormState);
+  const [state, action] = useFormAction(sendProposalEmailAction);
   const formRef = useRef<HTMLFormElement>(null);
 
   function openInMailProgram() {

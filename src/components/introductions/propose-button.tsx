@@ -1,13 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
 import { proposeAction } from "@/actions/introductions";
-import { emptyFormState } from "@/lib/form-state";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { useFormAction } from "@/lib/use-form-action";
 
 // Records an introduction between the candidate and the partner shown on the card
 export function ProposeButton({ candidateId, partnerId }: { candidateId: string; partnerId: string }) {
-  const [state, action] = useActionState(proposeAction, emptyFormState);
+  const [state, action] = useFormAction(proposeAction);
   return (
     <form action={action} className="flex flex-col gap-1">
       <input type="hidden" name="candidateId" value={candidateId} />

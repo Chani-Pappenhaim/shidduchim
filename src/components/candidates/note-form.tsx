@@ -1,15 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
 import { addNoteAction } from "@/actions/notes";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { TextAreaField } from "@/components/ui/field";
 import { useCloseOnSuccess } from "@/components/ui/popover-button";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { useFormAction } from "@/lib/use-form-action";
 
 // New private note; made for a popover, which closes once the note is saved
 export function NoteForm({ candidateId }: { candidateId: string }) {
-  const [state, action] = useActionState(addNoteAction, emptyFormState);
+  const [state, action] = useFormAction(addNoteAction);
   useCloseOnSuccess(state);
   return (
     <form action={action} className="flex flex-col items-start gap-3">

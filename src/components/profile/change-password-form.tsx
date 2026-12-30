@@ -1,14 +1,14 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { changePasswordAction } from "@/actions/password";
 import { FormMessage } from "@/components/ui/form-message";
 import { PasswordField } from "@/components/ui/password-field";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { emptyFormState } from "@/lib/form-state";
+import { useFormAction } from "@/lib/use-form-action";
 
 export function ChangePasswordForm() {
-  const [state, action] = useActionState(changePasswordAction, emptyFormState);
+  const [state, action] = useFormAction(changePasswordAction);
   const form = useRef<HTMLFormElement>(null);
   const errors = state.fieldErrors;
 

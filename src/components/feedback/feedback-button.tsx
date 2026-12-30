@@ -1,20 +1,21 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useActionState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import { sendFeedbackAction } from "@/actions/feedback";
 import { SelectField, TextAreaField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { FEEDBACK_KINDS } from "@/lib/validation/feedback";
+import { useFormAction } from "@/lib/use-form-action";
 
 // Floating "שדכי לנו רעיון" button that opens a short form for ideas, problems or kind words about the site
 export function FeedbackButton() {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const form = useRef<HTMLFormElement>(null);
-  const [state, action] = useActionState(sendFeedbackAction, emptyFormState);
+  const [state, action] = useFormAction(sendFeedbackAction);
 
   useEffect(() => {
     if (state.success) form.current?.reset();

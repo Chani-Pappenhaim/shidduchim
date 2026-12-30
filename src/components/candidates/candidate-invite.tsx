@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { guardAction } from "@/lib/guarded-action";
+import { ActionForm } from "@/components/ui/action-form";
 
 type Props = { candidateId: string; hasEmail: boolean; invite: { createdAt: Date; expiresAt: Date } | null };
 
@@ -30,7 +32,7 @@ function CopyLink({ url }: { url: string }) {
 
 // Lets the matchmaker invite the candidate to fill in their own details through a personal link
 export function CandidateInvite({ candidateId, hasEmail, invite }: Props) {
-  const [state, action] = useActionState<InviteState>(createInviteAction.bind(null, candidateId), {});
+  const [state, action] = useActionState(guardAction<InviteState>(() => createInviteAction(candidateId)), {});
 
   if (!hasEmail) return <p className="text-sm text-muted">כדי להזמין את המועמד/ת למלא פרטים בעצמו/ה, צריך להוסיף מייל לכרטיס.</p>;
 
@@ -57,11 +59,11 @@ export function CandidateInvite({ candidateId, hasEmail, invite }: Props) {
           </SubmitButton>
         </form>
         {invite && (
-          <form action={revokeInviteAction.bind(null, candidateId)}>
+          <ActionForm action={revokeInviteAction.bind(null, candidateId)}>
             <ConfirmSubmit message="לבטל את הקישור? המועמד/ת לא יוכל/תוכל להיכנס איתו." variant="ghost" size="sm" pendingLabel="מבטל…">
               ביטול הקישור
             </ConfirmSubmit>
-          </form>
+          </ActionForm>
         )}
       </div>
     </div>

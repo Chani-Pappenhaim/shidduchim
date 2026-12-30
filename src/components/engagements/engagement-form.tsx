@@ -1,12 +1,12 @@
 "use client";
 
-import { useActionState } from "react";
 import { createEngagementAction, updateEngagementAction } from "@/actions/engagements";
 import { CheckboxField, TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { dayKey, toDateInputValue } from "@/lib/format";
+import { useFormAction } from "@/lib/use-form-action";
 
 type Saved = {
   id: string;
@@ -26,7 +26,7 @@ type Props =
   | { engagement: Saved; partnerLabel?: string; candidateId?: undefined };
 
 export function EngagementForm({ candidateId, partnerLabel, engagement }: Props) {
-  const [state, action] = useActionState(engagement ? updateEngagementAction : createEngagementAction, emptyFormState);
+  const [state, action] = useFormAction(engagement ? updateEngagementAction : createEngagementAction);
   const value = (name: string, saved?: string | null) => fieldValue(state, name, saved);
   const fromIntroduction = engagement && !partnerLabel;
   const byMatchmaker = state.values ? state.values.byMatchmaker === "on" : (engagement?.byMatchmaker ?? false);

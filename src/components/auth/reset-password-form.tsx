@@ -1,14 +1,13 @@
 "use client";
 
-import { useActionState } from "react";
 import { resetPasswordAction } from "@/actions/password-reset";
 import { FormMessage } from "@/components/ui/form-message";
 import { PasswordField } from "@/components/ui/password-field";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { emptyFormState } from "@/lib/form-state";
+import { useFormAction } from "@/lib/use-form-action";
 
 export function ResetPasswordForm({ token }: { token: string }) {
-  const [state, action] = useActionState(resetPasswordAction, emptyFormState);
+  const [state, action] = useFormAction(resetPasswordAction);
   const errors = state.fieldErrors;
   return (
     <form action={action} className="flex flex-col gap-4">
