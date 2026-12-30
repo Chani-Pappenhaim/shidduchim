@@ -12,7 +12,7 @@ export function DeleteAccountForm() {
   const [state, action] = useActionState(deleteAccountAction, emptyFormState);
 
   return (
-    <form action={action} className="grid max-w-xl gap-5 border-2 border-danger p-5">
+    <form action={action} className="grid gap-4 border-2 border-danger p-4">
       <p>
         מחיקת החשבון מוחקת לצמיתות את כל המועמדים, ההצעות, הפגישות, התזכורות והקבצים שלך. <strong>אי אפשר לשחזר אותם אחר כך.</strong>
       </p>

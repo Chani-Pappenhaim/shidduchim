@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProposalEmailForm } from "@/components/introductions/proposal-email-form";
 import { FilterTabs } from "@/components/ui/filter-tabs";
+import { BackLink } from "@/components/ui/back-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { PROPOSAL_RECIPIENTS, type ProposalRecipient } from "@/lib/proposal-email";
 import { routes } from "@/lib/routes";
@@ -36,9 +37,7 @@ export default async function ProposalEmailPage({ params, searchParams }: Props)
 
   return (
     <div className="flex max-w-3xl flex-col gap-6">
-      <Link href={routes.introduction(id)} className="text-sm text-muted hover:text-ink">
-        → חזרה להצעה
-      </Link>
+      <BackLink href={routes.introduction(id)}>חזרה להצעה</BackLink>
       <PageHeader title="הצעה במייל" subtitle={`מייל ל${current.recipient.name} עם הפרטים של ${current.about.name}`} />
       <FilterTabs
         label="למי לשלוח"

@@ -38,7 +38,7 @@ export function TextField({ label, error, hint, className, id, name, ...props }:
   const fieldId = id ?? name!;
   return (
     <FieldShell label={label} error={error} hint={hint} className={className} htmlFor={fieldId} required={props.required}>
-      <input id={fieldId} name={name} {...describeField(fieldId, { error, hint })} className={control} {...props} />
+      <input id={fieldId} name={name} {...describeField(fieldId, { error, hint })} className={cn(control, "h-12")} {...props} />
     </FieldShell>
   );
 }
@@ -57,7 +57,7 @@ export function SelectField({ label, error, hint, className, id, name, children,
   return (
     <FieldShell label={label} error={error} hint={hint} className={className} htmlFor={fieldId} required={props.required}>
       {/* Remounted when the submitted value changes, so a rejected form keeps the choice */}
-      <select key={String(props.defaultValue)} id={fieldId} name={name} {...describeField(fieldId, { error, hint })} className={control} {...props}>
+      <select key={String(props.defaultValue)} id={fieldId} name={name} {...describeField(fieldId, { error, hint })} className={cn(control, "h-12")} {...props}>
         {children}
       </select>
     </FieldShell>

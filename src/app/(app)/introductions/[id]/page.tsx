@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { cache } from "react";
 import { deleteIntroductionAction } from "@/actions/introductions";
-import { CandidateAvatar } from "@/components/candidates/candidate-avatar";
+import { CouplePair } from "@/components/engagements/couple-pair";
 import { IntroductionDetailsForm } from "@/components/introductions/introduction-details-form";
 import { IntroductionStatusBadge } from "@/components/introductions/introduction-status-badge";
 import { IntroductionTimeline } from "@/components/introductions/introduction-timeline";
+import { MeetingForm } from "@/components/introductions/meeting-form";
 import { Meetings } from "@/components/introductions/meetings";
 import { StatusControl } from "@/components/introductions/status-control";
 import { ReminderForm } from "@/components/reminders/reminder-form";
 import { ReminderList } from "@/components/reminders/reminder-list";
+import { BackLink } from "@/components/ui/back-link";
 import { LinkButton } from "@/components/ui/button";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
+import { PopoverButton } from "@/components/ui/popover-button";
 import { Section } from "@/components/ui/section";
 import { ageLabel, fullName } from "@/lib/candidates";
-import { cn } from "@/lib/cn";
 import { formatDate } from "@/lib/format";
 import { routes } from "@/lib/routes";
 import { requireMatchmakerId } from "@/server/auth/session";
@@ -36,23 +37,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: `${male.firstName} ו${female.firstName}` };
 }
 
-function Partner({ candidate, block }: { candidate: IntroductionDetails["male"]; block: string }) {
-  return (
-    <Link href={routes.candidate(candidate.id)} className="group flex flex-col gap-3">
-      <div className="relative">
-        <div
-          aria-hidden
-          className={cn("absolute inset-0 translate-x-2 translate-y-2 transition-transform group-hover:translate-x-3 group-hover:translate-y-3", block)}
-        />
-        <CandidateAvatar candidate={candidate} photoId={candidate.files[0]?.id} className="relative border-2 border-ink" />
-      </div>
-      <div>
-        <p className="font-display text-3xl leading-none group-hover:underline">{fullName(candidate)}</p>
-        <p className="text-sm text-muted">{[ageLabel(candidate), candidate.city, candidate.community].filter(Boolean).join(" · ")}</p>
-      </div>
-    </Link>
-  );
-}
+const pairMember = (candidate: IntroductionDetails["male"]) => ({
+  candidate,
+  name: fullName(candidate),
+  details: [ageLabel(candidate), candidate.city, candidate.community].filter(Boolean).join(" · "),
+});
 
 export default async function IntroductionPage({ params }: Props) {
   const introduction = await loadIntroduction((await params).id);
@@ -64,9 +53,7 @@ export default async function IntroductionPage({ params }: Props) {
         <h1 className="sr-only">
           הצעה: {fullName(introduction.male)} ו{fullName(introduction.female)}
         </h1>
-        <Link href={routes.introductions} className="text-sm text-muted hover:text-ink">
-          → כל השידוכים
-        </Link>
+        <BackLink href={routes.introductions}>כל השידוכים</BackLink>
         <div className="flex flex-wrap items-center gap-3">
           <IntroductionStatusBadge status={introduction.status} />
           <span className="text-sm text-muted">
@@ -74,13 +61,7 @@ export default async function IntroductionPage({ params }: Props) {
             {introduction.proposedBy && ` · הציע/ה: ${introduction.proposedBy}`}
           </span>
         </div>
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-4 max-w-md md:gap-6">
-          <Partner candidate={introduction.male} block="bg-teal" />
-          <span aria-hidden className="font-display text-5xl text-coral">
-            +
-          </span>
-          <Partner candidate={introduction.female} block="bg-coral" />
-        </div>
+        <CouplePair male={pairMember(introduction.male)} female={pairMember(introduction.female)} symbol="+" />
         <StatusControl introductionId={introduction.id} status={introduction.status} />
         <div className="flex flex-wrap gap-2">
           {introduction.engagement && (
@@ -101,9 +82,17 @@ export default async function IntroductionPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="flex min-w-0 flex-col gap-8">
-          <Section title="פגישות">
+          <Section
+            title="פגישות"
+            hasPopover
+            actions={
+              <PopoverButton size="sm" label="+ פגישה">
+                <MeetingForm introductionId={introduction.id} />
+              </PopoverButton>
+            }
+          >
             <Meetings introductionId={introduction.id} meetings={introduction.meetings} />
           </Section>
           <Section title="פרטי ההצעה">
@@ -111,11 +100,16 @@ export default async function IntroductionPage({ params }: Props) {
           </Section>
         </div>
         <aside className="flex flex-col gap-6">
-          <Section title="תזכורות">
-            <div className="flex flex-col gap-4">
-              {reminders.length > 0 && <ReminderList reminders={reminders} showSubject={false} />}
-              <ReminderForm introductionId={introduction.id} placeholder="למשל: לשאול איך הייתה הפגישה" />
-            </div>
+          <Section
+            title="תזכורות"
+            hasPopover
+            actions={
+              <PopoverButton size="sm" label="+ תזכורת">
+                <ReminderForm introductionId={introduction.id} placeholder="למשל: לשאול איך הייתה הפגישה" />
+              </PopoverButton>
+            }
+          >
+            {reminders.length > 0 ? <ReminderList reminders={reminders} showSubject={false} /> : <p className="text-sm text-muted">אין תזכורות פתוחות.</p>}
           </Section>
           <Section title="מה היה עד עכשיו">
             <IntroductionTimeline events={introduction.events} />

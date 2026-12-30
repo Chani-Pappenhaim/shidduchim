@@ -5,7 +5,7 @@ import { routes } from "@/lib/routes";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 
 export function CandidateFiles({ candidateId, files }: { candidateId: string; files: CandidateFile[] }) {
-  if (files.length === 0) return <p className="text-sm text-muted">עוד לא הועלו קבצים</p>;
+  if (files.length === 0) return null;
   return (
     <ul className="flex flex-col gap-2">
       {files.map((file) => (

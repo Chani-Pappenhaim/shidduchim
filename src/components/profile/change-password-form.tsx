@@ -17,7 +17,7 @@ export function ChangePasswordForm() {
   }, [state]);
 
   return (
-    <form ref={form} action={action} className="grid max-w-xl gap-5">
+    <form ref={form} action={action} className="grid gap-4">
       <FormMessage message={state.error} />
       <FormMessage message={state.success} tone="success" />
       <PasswordField label="סיסמה נוכחית" name="currentPassword" autoComplete="current-password" required error={errors?.currentPassword} />

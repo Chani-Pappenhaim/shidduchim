@@ -8,7 +8,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 export function CandidatePhotos({ candidateId, photos }: { candidateId: string; photos: CandidateFile[] }) {
   if (photos.length === 0) return null;
   return (
-    <ul className="grid grid-cols-2 gap-3" aria-label="תמונות">
+    <ul className="grid grid-cols-3 gap-2" aria-label="תמונות">
       {photos.map((photo, index) => (
         <li key={photo.id} className="flex flex-col border-2 border-ink">
           <a href={routes.file(photo.id)} target="_blank" rel="noreferrer" className="block aspect-square overflow-hidden bg-mist">
@@ -16,7 +16,7 @@ export function CandidatePhotos({ candidateId, photos }: { candidateId: string; 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={routes.file(photo.id)} alt={`תמונה ${index + 1}, פתיחה בגודל מלא`} className="h-full w-full object-cover" loading="lazy" />
           </a>
-          <div className="flex min-h-10 items-center justify-between gap-1 border-t-2 border-ink px-2">
+          <div className="flex min-h-10 items-center justify-between border-t-2 border-ink px-1">
             {photo.isPrimary ? (
               <span className="bg-lime px-1.5 text-sm font-medium">ראשית</span>
             ) : (

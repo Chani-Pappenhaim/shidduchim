@@ -17,21 +17,25 @@ export default async function ProfilePage({ searchParams }: { searchParams: Prom
   return (
     <>
       <PageHeader title="הפרופיל שלי" subtitle={profile.email} />
-      <div className="flex flex-col gap-8">
-        <Section title="פרטים אישיים">
-          <ProfileForm profile={profile} showEmailSignature={isProposalMailEnabled()} />
-        </Section>
-        <Section title="סיסמה">
-          <ChangePasswordForm />
-        </Section>
-        {isProposalMailEnabled() && (
-          <Section title="שליחת מיילים">
-            <MailConnectionPanel connectedEmail={profile.mailConnection?.email ?? null} available={isGoogleConfigured()} result={mail} />
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-12">
+        <div className="flex flex-col gap-8">
+          <Section title="פרטים אישיים">
+            <ProfileForm profile={profile} showEmailSignature={isProposalMailEnabled()} />
           </Section>
-        )}
-        <Section title="מחיקת החשבון">
-          <DeleteAccountForm />
-        </Section>
+          {isProposalMailEnabled() && (
+            <Section title="שליחת מיילים">
+              <MailConnectionPanel connectedEmail={profile.mailConnection?.email ?? null} available={isGoogleConfigured()} result={mail} />
+            </Section>
+          )}
+        </div>
+        <div className="flex flex-col gap-8">
+          <Section title="סיסמה">
+            <ChangePasswordForm />
+          </Section>
+          <Section title="מחיקת החשבון">
+            <DeleteAccountForm />
+          </Section>
+        </div>
       </div>
     </>
   );
