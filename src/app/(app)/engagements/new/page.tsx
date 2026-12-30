@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { EngagementForm } from "@/components/engagements/engagement-form";
+import { BackLink } from "@/components/ui/back-link";
 import { PageHeader } from "@/components/ui/page-header";
 import { fullName } from "@/lib/candidates";
 import { PARTNER_NAME_LABELS } from "@/lib/engagements";
@@ -23,9 +23,7 @@ export default async function NewEngagementPage({ searchParams }: { searchParams
 
   return (
     <div className="max-w-2xl">
-      <Link href={routes.candidate(candidate.id)} className="text-sm text-muted hover:text-ink">
-        → חזרה לכרטיס
-      </Link>
+      <BackLink href={routes.candidate(candidate.id)}>חזרה לכרטיס</BackLink>
       <PageHeader
         title={`מזל טוב ל${candidate.firstName}!`}
         subtitle={`סימון האירוסין של ${fullName(candidate)}. אם בן/בת הזוג במאגר שלך - עדיף לסמן ״אירוסין״ בהצעה עצמה.`}

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CoupleCard } from "@/components/engagements/couple-card";
+import { CoupleCard, CoupleGrid } from "@/components/engagements/couple-card";
 import { LinkButton } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { FilterTabs } from "@/components/ui/filter-tabs";
@@ -54,11 +54,11 @@ export default async function EngagementsPage({ searchParams }: { searchParams: 
           {counts.everyone === 0 && "כשהצעה מגיעה ל״אירוסין״ - הזוג יופיע כאן. אפשר גם לסמן אירוסין מתוך כרטיס של מועמד."}
         </EmptyState>
       ) : (
-        <div className="reveal grid gap-x-5 gap-y-7 sm:grid-cols-[repeat(auto-fill,minmax(16rem,1fr))]">
+        <CoupleGrid>
           {items.map((engagement, index) => (
             <CoupleCard key={engagement.id} engagement={engagement} index={index} />
           ))}
-        </div>
+        </CoupleGrid>
       )}
       <Pagination page={filters.page} pageCount={pageCount} hrefFor={(page) => href({ state, by, page })} />
     </>

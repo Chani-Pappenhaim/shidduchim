@@ -32,7 +32,7 @@ export function EngagementForm({ candidateId, partnerLabel, engagement }: Props)
   const byMatchmaker = state.values ? state.values.byMatchmaker === "on" : (engagement?.byMatchmaker ?? false);
 
   return (
-    <form action={action} className="flex flex-col gap-5">
+    <form action={action} className="flex flex-col gap-4">
       {candidateId && <input type="hidden" name="candidateId" value={candidateId} />}
       {engagement && <input type="hidden" name="engagementId" value={engagement.id} />}
       {partnerLabel && (
@@ -45,7 +45,7 @@ export function EngagementForm({ candidateId, partnerLabel, engagement }: Props)
           error={state.fieldErrors?.partnerName}
         />
       )}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <TextField
           label="תאריך אירוסין"
           name="engagedAt"
@@ -62,14 +62,14 @@ export function EngagementForm({ candidateId, partnerLabel, engagement }: Props)
           defaultValue={value("weddingDate", engagement?.weddingDate && dayKey(engagement.weddingDate))}
           error={state.fieldErrors?.weddingDate}
         />
+        <TextField
+          label="מקום החתונה"
+          name="weddingVenue"
+          placeholder="למשל: אולמי ורסאי, בני ברק"
+          defaultValue={value("weddingVenue", engagement?.weddingVenue)}
+          error={state.fieldErrors?.weddingVenue}
+        />
       </div>
-      <TextField
-        label="מקום החתונה"
-        name="weddingVenue"
-        placeholder="למשל: אולמי ורסאי, בני ברק"
-        defaultValue={value("weddingVenue", engagement?.weddingVenue)}
-        error={state.fieldErrors?.weddingVenue}
-      />
       {fromIntroduction ? (
         // Couples who got engaged through the matchmaker's own introduction are always credited to them
         <input type="hidden" name="byMatchmaker" value="on" />
@@ -85,7 +85,7 @@ export function EngagementForm({ candidateId, partnerLabel, engagement }: Props)
           />
         </>
       )}
-      <TextAreaField label="הערות" name="note" rows={3} defaultValue={value("note", engagement?.note)} error={state.fieldErrors?.note} />
+      <TextAreaField label="הערות" name="note" rows={2} defaultValue={value("note", engagement?.note)} error={state.fieldErrors?.note} />
       <FormMessage message={state.error} />
       <FormMessage message={state.success} tone="success" />
       <div>
