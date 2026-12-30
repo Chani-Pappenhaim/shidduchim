@@ -23,9 +23,9 @@ type Props = {
   children: ReactNode;
 };
 
-// Button that opens a panel over the page, without moving what is under it, and brings the whole panel into view
-// between the fixed header and footer. The panel is placed by the nearest positioned ancestor, and its fields stay part
-// of the surrounding form while it is closed
+// Button that opens a panel over the page, without moving what is under it, and brings the whole panel into view.
+// The panel is placed by the nearest positioned ancestor, and its fields stay part of the surrounding form while it is
+// closed. The empty strip under it leaves room to scroll it clear of the fixed footer
 export function PopoverButton({ label, size = "md", active = false, children }: Props) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
@@ -73,7 +73,7 @@ export function PopoverButton({ label, size = "md", active = false, children }: 
       >
         {label}
       </button>
-      <div ref={panel} id={panelId} hidden={!open} className="absolute start-0 top-full z-30 scroll-mb-14 scroll-mt-24 mt-2 w-full max-w-2xl border-2 border-ink bg-paper p-4 shadow-pop">
+      <div ref={panel} id={panelId} hidden={!open} className="absolute start-0 top-full z-30 mt-2 w-full max-w-2xl border-2 border-ink bg-paper p-4 shadow-pop after:absolute after:top-full after:h-16 after:w-px">
         <ClosePopover value={close}>{children}</ClosePopover>
       </div>
     </div>
