@@ -16,7 +16,7 @@ type PartProps = { name: string; label: string; value: string; options: readonly
 function HebrewPart({ name, label, value, options, invalid }: PartProps) {
   return (
     // Remounted when the submitted value changes, so a rejected form keeps the choice
-    <select key={value} id={name} name={name} defaultValue={value} aria-label={label} {...describeField("hebrewDay", { error: invalid })} className={`${control} min-w-0 px-1.5`}>
+    <select key={value} id={name} name={name} defaultValue={value} aria-label={label} {...describeField("hebrewDay", { error: invalid })} className={`${control} h-12 min-w-0 px-1.5`}>
       <option value="">{label}</option>
       {options.map((option) => (
         <option key={option.value} value={option.value}>

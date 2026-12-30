@@ -22,11 +22,11 @@ type Props = {
   cancelHref: string;
 };
 
-// Group of fields on a dense grid, so the whole form fits on about one screen
-function Fieldset({ legend, className, children }: { legend: string; className: string; children: ReactNode }) {
+// Group of fields on a dense grid, with its title hidden where the page already shows what it is, so the whole form fits on about one screen
+function Fieldset({ legend, legendHidden, className, children }: { legend: string; legendHidden?: boolean; className: string; children: ReactNode }) {
   return (
     <fieldset className={cn("grid gap-x-4 gap-y-3", className)}>
-      <legend className="mb-1 font-display text-2xl">{legend}</legend>
+      <legend className={legendHidden ? "sr-only" : "mb-1 font-display text-2xl"}>{legend}</legend>
       {children}
     </fieldset>
   );
@@ -53,7 +53,7 @@ export function CandidateForm({ side: initialSide, candidate, cancelHref }: Prop
   const resumeHint = resume ? `קיים: ${resume.originalName} · בחירת קובץ חדש תחליף אותו · ${resumeLimit}` : resumeLimit;
 
   return (
-    <form action={action} className="flex flex-col gap-5">
+    <form action={action} className="flex flex-col gap-4">
       {candidate ? (
         <>
           <input type="hidden" name="side" value={side} />
@@ -64,7 +64,7 @@ export function CandidateForm({ side: initialSide, candidate, cancelHref }: Prop
       )}
       <FormMessage message={state.error} />
 
-      <Fieldset legend="פרטים" className="grid-cols-2 lg:grid-cols-4">
+      <Fieldset legend="פרטים" legendHidden className="grid-cols-2 lg:grid-cols-4">
         <TextField label="שם פרטי" name="firstName" required defaultValue={value("firstName")} error={errors?.firstName} />
         <TextField label="שם משפחה" name="lastName" required defaultValue={value("lastName")} error={errors?.lastName} />
         <BirthFields state={state} saved={candidate} />
@@ -121,11 +121,11 @@ export function CandidateForm({ side: initialSide, candidate, cancelHref }: Prop
           label={`על ה${SIDE_LABELS[side].one}`}
           name="about"
           defaultValue={value("about")}
-          rows={3}
+          rows={2}
           error={errors?.about}
         />
-        <TextAreaField label="מה מחפשים" name="lookingFor" rows={3} defaultValue={value("lookingFor")} error={errors?.lookingFor} />
-        <TextAreaField label="פרטי משפחה" name="parentsInfo" rows={3} defaultValue={value("parentsInfo")} error={errors?.parentsInfo} />
+        <TextAreaField label="מה מחפשים" name="lookingFor" rows={2} defaultValue={value("lookingFor")} error={errors?.lookingFor} />
+        <TextAreaField label="פרטי משפחה" name="parentsInfo" rows={2} defaultValue={value("parentsInfo")} error={errors?.parentsInfo} />
       </Fieldset>
 
       <div className="flex flex-wrap gap-3 border-t-2 border-ink pt-4">

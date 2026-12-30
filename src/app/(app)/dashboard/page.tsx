@@ -9,6 +9,7 @@ import { BlockCard } from "@/components/ui/block-card";
 import { LinkButton } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
+import { PopoverButton } from "@/components/ui/popover-button";
 import { Section } from "@/components/ui/section";
 import { Side } from "@/generated/prisma/enums";
 import { formatDate, todayDate } from "@/lib/format";
@@ -79,7 +80,7 @@ export default async function DashboardPage() {
         <Section
           title="הצעות בתנועה"
           actions={
-            <Link href={routes.introductions} className="text-sm text-muted hover:text-ink">
+            <Link href={routes.introductions} className="inline-flex min-h-6 items-center text-sm text-muted hover:text-ink">
               לכל השידוכים ←
             </Link>
           }
@@ -97,20 +98,23 @@ export default async function DashboardPage() {
 
         <Section
           title="לטיפול היום"
+          hasPopover
           actions={
-            <Link href={routes.reminders} className="text-sm text-muted hover:text-ink">
-              כל התזכורות ←
-            </Link>
+            <>
+              <Link href={routes.reminders} className="inline-flex min-h-6 items-center text-sm text-muted hover:text-ink">
+                כל התזכורות ←
+              </Link>
+              <PopoverButton size="sm" label="+ תזכורת">
+                <ReminderForm />
+              </PopoverButton>
+            </>
           }
         >
-          <div className="flex flex-col gap-4">
-            {dueReminders.length > 0 ? (
-              <ReminderList reminders={dueReminders} />
-            ) : (
-              <p className="border-2 border-dashed border-line px-4 py-4 text-center text-muted">אין משימות להיום</p>
-            )}
-            <ReminderForm />
-          </div>
+          {dueReminders.length > 0 ? (
+            <ReminderList reminders={dueReminders} />
+          ) : (
+            <p className="border-2 border-dashed border-line px-4 py-4 text-center text-muted">אין משימות להיום</p>
+          )}
         </Section>
       </div>
 
@@ -119,7 +123,7 @@ export default async function DashboardPage() {
           <Section
             title="חתונות קרובות"
             actions={
-              <Link href={routes.weddings} className="text-sm text-muted hover:text-ink">
+              <Link href={routes.weddings} className="inline-flex min-h-6 items-center text-sm text-muted hover:text-ink">
                 ללוח החתונות ←
               </Link>
             }
