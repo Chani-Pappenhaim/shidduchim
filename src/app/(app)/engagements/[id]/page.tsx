@@ -15,6 +15,7 @@ import { daysUntil, formatDayYear, formatFullDay, formatHebrewDay } from "@/lib/
 import { routes } from "@/lib/routes";
 import { requireMatchmakerId } from "@/server/auth/session";
 import { getEngagement, type EngagementDetails } from "@/server/services/engagement-service";
+import { ActionForm } from "@/components/ui/action-form";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -89,12 +90,12 @@ export default async function EngagementPage({ params }: Props) {
               ההצעה שממנה זה התחיל ←
             </Link>
           )}
-          <form action={cancelEngagementAction}>
+          <ActionForm action={cancelEngagementAction}>
             <input type="hidden" name="engagementId" value={engagement.id} />
             <ConfirmSubmit message="לבטל את האירוסין? המועמדים יחזרו להיות פנויים." variant="danger" size="sm" pendingLabel="מבטל…">
               ביטול אירוסין
             </ConfirmSubmit>
-          </form>
+          </ActionForm>
         </aside>
       </div>
     </article>

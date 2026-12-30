@@ -1,6 +1,7 @@
 import { deleteMeetingAction } from "@/actions/introductions";
 import { formatDate } from "@/lib/format";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
+import { ActionForm } from "@/components/ui/action-form";
 
 type Meeting = { id: string; date: Date; location: string | null; summary: string | null };
 
@@ -19,7 +20,7 @@ export function Meetings({ introductionId, meetings }: { introductionId: string;
             </p>
             {meeting.summary && <p className="whitespace-pre-line text-sm">{meeting.summary}</p>}
           </div>
-          <form action={deleteMeetingAction}>
+          <ActionForm action={deleteMeetingAction}>
             <input type="hidden" name="introductionId" value={introductionId} />
             <input type="hidden" name="meetingId" value={meeting.id} />
             <ConfirmSubmit
@@ -32,7 +33,7 @@ export function Meetings({ introductionId, meetings }: { introductionId: string;
             >
               מחיקה
             </ConfirmSubmit>
-          </form>
+          </ActionForm>
         </li>
       ))}
     </ol>

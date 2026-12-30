@@ -30,6 +30,7 @@ import { introductionsOf } from "@/server/services/introduction-service";
 import { isSystemMailEnabled } from "@/server/mail/system-mailer";
 import { getInviteStatus } from "@/server/services/portal-service";
 import { listOpenReminders } from "@/server/services/reminder-service";
+import { ActionForm } from "@/components/ui/action-form";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -164,7 +165,7 @@ export default async function CandidatePage({ params }: Props) {
         </div>
       </div>
 
-      <form action={deleteCandidateAction.bind(null, candidate.id)} className="border-t-2 border-line pt-4">
+      <ActionForm action={deleteCandidateAction.bind(null, candidate.id)} className="border-t-2 border-line pt-4">
         <ConfirmSubmit
           message={`למחוק את הכרטיס של ${fullName(candidate)}? אי אפשר לבטל את הפעולה.`}
           variant="danger"
@@ -173,7 +174,7 @@ export default async function CandidatePage({ params }: Props) {
         >
           מחיקת כרטיס
         </ConfirmSubmit>
-      </form>
+      </ActionForm>
     </article>
   );
 }

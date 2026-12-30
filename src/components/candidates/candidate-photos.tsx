@@ -3,6 +3,7 @@ import type { CandidateFile } from "@/generated/prisma/client";
 import { routes } from "@/lib/routes";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { ActionForm } from "@/components/ui/action-form";
 
 // All photos of a candidate, main one first, with the choice of which is the main
 export function CandidatePhotos({ candidateId, photos }: { candidateId: string; photos: CandidateFile[] }) {
@@ -20,17 +21,17 @@ export function CandidatePhotos({ candidateId, photos }: { candidateId: string; 
             {photo.isPrimary ? (
               <span className="bg-lime px-1.5 text-sm font-medium">ראשית</span>
             ) : (
-              <form action={setPrimaryPhotoAction.bind(null, candidateId, photo.id)}>
+              <ActionForm action={setPrimaryPhotoAction.bind(null, candidateId, photo.id)}>
                 <SubmitButton variant="ghost" size="sm" pendingLabel="…" className="text-sm" aria-label={`הפיכת תמונה ${index + 1} לראשית`}>
                   לראשית
                 </SubmitButton>
-              </form>
+              </ActionForm>
             )}
-            <form action={deleteFileAction.bind(null, candidateId, photo.id)}>
+            <ActionForm action={deleteFileAction.bind(null, candidateId, photo.id)}>
               <ConfirmSubmit message="למחוק את התמונה?" variant="ghost" size="sm" pendingLabel="…" className="px-1" aria-label={`מחיקת תמונה ${index + 1}`}>
                 ✕
               </ConfirmSubmit>
-            </form>
+            </ActionForm>
           </div>
         </li>
       ))}

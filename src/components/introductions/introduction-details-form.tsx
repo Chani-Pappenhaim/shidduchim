@@ -1,16 +1,16 @@
 "use client";
 
-import { useActionState } from "react";
 import { updateIntroductionDetailsAction } from "@/actions/introductions";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { useFormAction } from "@/lib/use-form-action";
 
 type Props = { introductionId: string; proposedBy: string | null; note: string | null };
 
 export function IntroductionDetailsForm({ introductionId, proposedBy, note }: Props) {
-  const [state, action] = useActionState(updateIntroductionDetailsAction, emptyFormState);
+  const [state, action] = useFormAction(updateIntroductionDetailsAction);
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="introductionId" value={introductionId} />

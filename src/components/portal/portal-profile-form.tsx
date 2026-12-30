@@ -1,19 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
 import { savePortalProfileAction } from "@/actions/portal";
 import { SIDE_LABELS } from "@/lib/candidates";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { BirthFields } from "@/components/candidates/birth-fields";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { SubmitButton } from "@/components/ui/submit-button";
 import type { PortalProfile } from "@/server/services/portal-service";
+import { useFormAction } from "@/lib/use-form-action";
 
 // The candidate's own details; name, status and the matchmaker's notes are not part of it
 export function PortalProfileForm({ profile }: { profile: PortalProfile }) {
-  const [state, action] = useActionState(savePortalProfileAction, emptyFormState);
+  const [state, action] = useFormAction(savePortalProfileAction);
   const errors = state.fieldErrors;
   const value = (name: keyof PortalProfile) => fieldValue(state, name, profile[name] as string | number | null);
 

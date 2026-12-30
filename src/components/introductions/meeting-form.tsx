@@ -1,17 +1,17 @@
 "use client";
 
-import { useActionState } from "react";
 import { addMeetingAction } from "@/actions/introductions";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { toDateInputValue } from "@/lib/format";
 import { TextAreaField, TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { useCloseOnSuccess } from "@/components/ui/popover-button";
 import { SubmitButton } from "@/components/ui/submit-button";
+import { useFormAction } from "@/lib/use-form-action";
 
 // Logs a meeting of the couple; made for a popover, which closes once the meeting is saved
 export function MeetingForm({ introductionId }: { introductionId: string }) {
-  const [state, action] = useActionState(addMeetingAction, emptyFormState);
+  const [state, action] = useFormAction(addMeetingAction);
   useCloseOnSuccess(state);
   return (
     <form action={action} className="grid gap-4 md:grid-cols-2">

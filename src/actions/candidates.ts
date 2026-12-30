@@ -34,6 +34,20 @@ async function fileErrors(matchmakerId: string, candidateId: string | null, file
   }
 }
 
+// Saves each file on its own, so one that fails does not stop the others. Returns the names of those that failed
+async function uploadFiles(matchmakerId: string, candidateId: string, files: [FileKind, File][]): Promise<string[]> {
+  const failed: string[] = [];
+  for (const [kind, file] of files) {
+    try {
+      await uploadCandidateFile(matchmakerId, candidateId, kind, file);
+    } catch (error) {
+      console.error("[candidate] file not saved", error);
+      failed.push(file.name);
+    }
+  }
+  return failed;
+}
+
 export async function saveCandidateAction(_: FormState, formData: FormData): Promise<FormState> {
   const matchmakerId = await requireMatchmakerId();
   const candidateId = String(formData.get("candidateId") ?? "") || null;
@@ -46,9 +60,12 @@ export async function saveCandidateAction(_: FormState, formData: FormData): Pro
   const { id } = candidateId
     ? await updateCandidate(matchmakerId, candidateId, parsed.data)
     : await createCandidate(matchmakerId, parsed.data);
-  for (const [kind, file] of files) await uploadCandidateFile(matchmakerId, id, kind, file);
+  const failed = await uploadFiles(matchmakerId, id, files);
 
   revalidatePath("/candidates");
+  if (failed.length > 0) {
+    return { error: `הפרטים נשמרו, אבל לא הצלחנו לשמור: ${failed.join(", ")}. אפשר לבחור שוב ולשמור`, values: { ...formValues(formData), candidateId: id } };
+  }
   redirect(routes.candidate(id));
 }
 

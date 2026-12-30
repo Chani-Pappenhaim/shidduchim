@@ -1,6 +1,7 @@
 import { deleteNoteAction } from "@/actions/notes";
 import { formatDateTime } from "@/lib/format";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
+import { ActionForm } from "@/components/ui/action-form";
 
 type Note = { id: string; body: string; createdAt: Date };
 
@@ -14,7 +15,7 @@ export function CandidateNotes({ candidateId, notes }: { candidateId: string; no
           <p className="whitespace-pre-line">{note.body}</p>
           <div className="mt-1 flex items-center justify-between text-xs text-muted">
             <time dateTime={note.createdAt.toISOString()}>{formatDateTime(note.createdAt)}</time>
-            <form action={deleteNoteAction}>
+            <ActionForm action={deleteNoteAction}>
               <input type="hidden" name="candidateId" value={candidateId} />
               <input type="hidden" name="noteId" value={note.id} />
               <ConfirmSubmit
@@ -27,7 +28,7 @@ export function CandidateNotes({ candidateId, notes }: { candidateId: string; no
               >
                 מחיקה
               </ConfirmSubmit>
-            </form>
+            </ActionForm>
           </div>
         </li>
       ))}

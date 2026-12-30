@@ -1,11 +1,11 @@
 "use client";
 
-import { type ChangeEvent, useActionState, useState, type ReactNode } from "react";
+import { type ChangeEvent, useState, type ReactNode } from "react";
 import { saveCandidateAction } from "@/actions/candidates";
 import type { Side } from "@/generated/prisma/enums";
 import { isTaken, MANUAL_STATUSES, SIDE_LABELS, statusLabel } from "@/lib/candidates";
 import { FILE_RULES, formatBytes, MAX_FORM_UPLOAD_BYTES, MAX_PHOTOS } from "@/lib/files";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { cn } from "@/lib/cn";
 import { LinkButton } from "@/components/ui/button";
 import { SelectField, TextAreaField, TextField } from "@/components/ui/field";
@@ -14,6 +14,7 @@ import { SubmitButton } from "@/components/ui/submit-button";
 import { BirthFields } from "./birth-fields";
 import { SidePicker } from "./side-picker";
 import type { EditableCandidate } from "@/server/services/candidate-service";
+import { useFormAction } from "@/lib/use-form-action";
 
 type Props = {
   // Preselected side; a new card can still switch, an existing one cannot
@@ -42,8 +43,10 @@ function checkUploadSize(event: ChangeEvent<HTMLInputElement>) {
 
 export function CandidateForm({ side: initialSide, candidate, cancelHref }: Props) {
   const [side, setSide] = useState(initialSide);
-  const [state, action] = useActionState(saveCandidateAction, emptyFormState);
+  const [state, action] = useFormAction(saveCandidateAction);
   const errors = state.fieldErrors;
+  // Set for a new card too, once it was saved without its files, so another try does not create a second card
+  const savedId = candidate?.id ?? state.values?.candidateId;
   const value = (name: keyof EditableCandidate) => fieldValue(state, name, candidate?.[name] as string | number | null | undefined);
   const photoCount = candidate?.files.filter((f) => f.kind === "PHOTO").length ?? 0;
   const resume = candidate?.files.find((f) => f.kind === "RESUME");
@@ -54,16 +57,14 @@ export function CandidateForm({ side: initialSide, candidate, cancelHref }: Prop
 
   return (
     <form action={action} className="flex flex-col gap-4">
-      {candidate ? (
+      {savedId ? (
         <>
           <input type="hidden" name="side" value={side} />
-          <input type="hidden" name="candidateId" value={candidate.id} />
+          <input type="hidden" name="candidateId" value={savedId} />
         </>
       ) : (
         <SidePicker side={side} onChange={setSide} />
       )}
-      <FormMessage message={state.error} />
-
       <Fieldset legend="פרטים" legendHidden className="grid-cols-2 lg:grid-cols-4">
         <TextField label="שם פרטי" name="firstName" required defaultValue={value("firstName")} error={errors?.firstName} />
         <TextField label="שם משפחה" name="lastName" required defaultValue={value("lastName")} error={errors?.lastName} />
@@ -128,9 +129,10 @@ export function CandidateForm({ side: initialSide, candidate, cancelHref }: Prop
         <TextAreaField label="פרטי משפחה" name="parentsInfo" rows={2} defaultValue={value("parentsInfo")} error={errors?.parentsInfo} />
       </Fieldset>
 
+      <FormMessage message={state.error} />
       <div className="flex flex-wrap gap-3 border-t-2 border-ink pt-4">
         <SubmitButton arrow>
-          {candidate ? "שמירת שינויים" : "יצירת כרטיס"}
+          {savedId ? "שמירת שינויים" : "יצירת כרטיס"}
         </SubmitButton>
         <LinkButton href={cancelHref} variant="secondary">
           ביטול

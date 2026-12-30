@@ -1,20 +1,20 @@
 "use client";
 
-import { useActionState } from "react";
 import { addReminderAction } from "@/actions/reminders";
 import { TextField } from "@/components/ui/field";
 import { FormMessage } from "@/components/ui/form-message";
 import { useCloseOnSuccess } from "@/components/ui/popover-button";
 import { SubmitButton } from "@/components/ui/submit-button";
 import { cn } from "@/lib/cn";
-import { emptyFormState, fieldValue } from "@/lib/form-state";
+import { fieldValue } from "@/lib/form-state";
 import { toDateInputValue } from "@/lib/format";
+import { useFormAction } from "@/lib/use-form-action";
 
 type Props = { candidateId?: string; introductionId?: string; placeholder?: string };
 
 // Quick reminder form, optionally tied to a candidate or an introduction; also fits inside a popover
 export function ReminderForm({ candidateId, introductionId, placeholder = "למשל: לחזור להורים" }: Props) {
-  const [state, action] = useActionState(addReminderAction, emptyFormState);
+  const [state, action] = useFormAction(addReminderAction);
   const inPopover = useCloseOnSuccess(state);
 
   return (
@@ -39,11 +39,10 @@ export function ReminderForm({ candidateId, introductionId, placeholder = "למ�
           error={state.fieldErrors?.dueAt}
         />
         <SubmitButton size="md">הוספה</SubmitButton>
-        {!inPopover && (
-          <div className="@lg:col-span-3">
-            <FormMessage message={state.success} tone="success" />
-          </div>
-        )}
+        <div className="empty:hidden @lg:col-span-3">
+          <FormMessage message={state.error} />
+          {!inPopover && <FormMessage message={state.success} tone="success" />}
+        </div>
       </form>
     </div>
   );

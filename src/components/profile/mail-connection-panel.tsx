@@ -2,6 +2,7 @@ import { disconnectMailAction } from "@/actions/mail-connection";
 import { buttonStyles } from "@/components/ui/button-styles";
 import { ConfirmSubmit } from "@/components/ui/confirm-submit";
 import { FormMessage } from "@/components/ui/form-message";
+import { ActionForm } from "@/components/ui/action-form";
 
 type Props = { connectedEmail: string | null; available: boolean; result?: string };
 
@@ -22,11 +23,11 @@ export function MailConnectionPanel({ connectedEmail, available, result }: Props
           <p>
             הצעות במייל נשלחות מהכתובת <strong dir="ltr">{connectedEmail}</strong>
           </p>
-          <form action={disconnectMailAction}>
+          <ActionForm action={disconnectMailAction}>
             <ConfirmSubmit message="לנתק את חשבון המייל?" variant="secondary" size="sm" pendingLabel="מנתק…">
               ניתוק
             </ConfirmSubmit>
-          </form>
+          </ActionForm>
         </>
       ) : (
         <>

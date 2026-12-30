@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import { formatDay } from "@/lib/format";
 import { reminderSubject, reminderTiming } from "@/lib/reminders";
 import type { ReminderItem } from "@/server/services/reminder-service";
+import { ActionForm } from "@/components/ui/action-form";
 
 function DueBadge({ dueAt }: { dueAt: Date }) {
   const timing = reminderTiming(dueAt);
@@ -20,7 +21,7 @@ function ReminderRow({ reminder, showSubject }: { reminder: ReminderItem; showSu
 
   return (
     <li className="flex items-start gap-3 border-b-2 border-line py-3">
-      <form action={setReminderDoneAction}>
+      <ActionForm action={setReminderDoneAction}>
         <input type="hidden" name="reminderId" value={reminder.id} />
         <input type="hidden" name="done" value={String(!done)} />
         <button
@@ -38,7 +39,7 @@ function ReminderRow({ reminder, showSubject }: { reminder: ReminderItem; showSu
             {done && "✓"}
           </span>
         </button>
-      </form>
+      </ActionForm>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className={cn("font-medium", done && "text-muted line-through")}>{reminder.title}</p>
         <div className="flex flex-wrap items-center gap-2 text-sm text-muted">
@@ -50,7 +51,7 @@ function ReminderRow({ reminder, showSubject }: { reminder: ReminderItem; showSu
           )}
         </div>
       </div>
-      <form action={deleteReminderAction}>
+      <ActionForm action={deleteReminderAction}>
         <input type="hidden" name="reminderId" value={reminder.id} />
         <ConfirmSubmit
           message="למחוק את התזכורת?"
@@ -62,7 +63,7 @@ function ReminderRow({ reminder, showSubject }: { reminder: ReminderItem; showSu
         >
           מחיקה
         </ConfirmSubmit>
-      </form>
+      </ActionForm>
     </li>
   );
 }
